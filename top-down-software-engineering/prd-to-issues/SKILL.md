@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Break a PRD into independently-grabbable issues using UI-first layered slices: build the UI first against stubs returning dummy data, then the API, then the DB.
 
-Before proceeding, check that `docs/agents/issue-tracker.md` exists. If it does not, stop and tell the user to run `/setup-ai-skills` first.
+Before proceeding, check that `docs/agents/ISSUE_TRACKER.md` exists. If it does not, stop and tell the user to run `/setup-ai-skills` first.
 
 ## Input
 
@@ -76,7 +76,7 @@ Iterate until the user approves the breakdown.
 
 ### 5. Get GitHub project configuration
 
-Read `docs/agents/issue-tracker.md` and extract:
+Read `docs/agents/ISSUE_TRACKER.md` and extract:
 - `PROJECT_NUMBER` — from the `## Project board` section, e.g. `(#42)`
 - `OWNER` — from the git remote: `git remote get-url origin | sed -n 's#.*github.com[:/]\([^/]*\)/.*#\1#p'`
 - `AGENT_OPTION_ID` — Status option ID for `status:ready-for-agent`
@@ -116,7 +116,7 @@ For each approved slice, publish a new issue to the issue tracker with the `cate
 2. Add labels based on slice type:
    - AFK slice: `gh issue edit <issue-number> --add-label "category:feature,status:ready-for-agent"`
    - HITL slice: `gh issue edit <issue-number> --add-label "category:feature,status:ready-for-human"`
-3. Move to "Ready" column. The Status field is **single-select**, so `--text` does not work — use `--single-select-option-id` with the option ID from `docs/agents/issue-tracker.md`. Get the item ID with `gh project item-add`: it adds the issue to the board if it is missing and returns its item ID either way (`gh project item-list` only returns 30 items, so do not use it). If `ITEM_ID` is empty, stop and tell the user. Do not carry on silently:
+3. Move to "Ready" column. The Status field is **single-select**, so `--text` does not work — use `--single-select-option-id` with the option ID from `docs/agents/ISSUE_TRACKER.md`. Get the item ID with `gh project item-add`: it adds the issue to the board if it is missing and returns its item ID either way (`gh project item-list` only returns 30 items, so do not use it). If `ITEM_ID` is empty, stop and tell the user. Do not carry on silently:
    ```bash
    ITEM_ID=$(gh project item-add "$PROJECT_NUMBER" --owner "$OWNER" \
      --url "https://github.com/$OWNER/<repo>/issues/<issue-number>" --format json --jq '.id')
@@ -167,7 +167,7 @@ After all issues are created, update the parent PRD issue to reflect that implem
    - Remove `status:ready-to-create-issues`: `gh issue edit <prd-issue-number> --remove-label "status:ready-to-create-issues"`
    - Add `status:in-progress`: `gh issue edit <prd-issue-number> --add-label "status:in-progress"`
 
-2. **Move to "In progress" column** using `IN_PROGRESS_OPTION_ID` from `docs/agents/issue-tracker.md`:
+2. **Move to "In progress" column** using `IN_PROGRESS_OPTION_ID` from `docs/agents/ISSUE_TRACKER.md`:
    ```bash
    ITEM_ID=$(gh project item-add "$PROJECT_NUMBER" --owner "$OWNER" \
      --url "https://github.com/$OWNER/<repo>/issues/<prd-issue-number>" --format json --jq '.id')

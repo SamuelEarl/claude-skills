@@ -33,9 +33,9 @@ If the "Agent QA" section is missing, inform the user that this issue was not pr
 
 #### 2. Get GitHub project configuration
 
-Before proceeding, check that `docs/agents/issue-tracker.md` exists. If it does not, stop and tell the user to run `/setup-ai-skills` first.
+Before proceeding, check that `docs/agents/ISSUE_TRACKER.md` exists. If it does not, stop and tell the user to run `/setup-ai-skills` first.
 
-Read `docs/agents/issue-tracker.md` and extract:
+Read `docs/agents/ISSUE_TRACKER.md` and extract:
 - `PROJECT_NUMBER` — from the `## Project board` section, e.g. `(#42)`
 - `OWNER` — from the git remote: `git remote get-url origin | sed -n 's#.*github.com[:/]\([^/]*\)/.*#\1#p'`
 - `COMPLETE_OPTION_ID` — Status option ID for `status:complete`
@@ -324,7 +324,7 @@ If user selects "Close the issue as complete":
    gh issue edit <issue-number> --remove-label "status:in-review"
    gh issue edit <issue-number> --add-label "status:complete"
 
-   # Move to Done column using COMPLETE_OPTION_ID from docs/agents/issue-tracker.md
+   # Move to Done column using COMPLETE_OPTION_ID from docs/agents/ISSUE_TRACKER.md
    ITEM_ID=$(gh project item-add "$PROJECT_NUMBER" --owner "$OWNER" \
      --url "https://github.com/$OWNER/<repo>/issues/<issue-number>" --format json --jq '.id')
    if [ -z "$ITEM_ID" ]; then echo "Failed to add issue #<issue-number> to the project board"; exit 1; fi
@@ -357,7 +357,7 @@ If user selects "Create follow-up issues":
    - Link to the original issue (e.g., "Follow-up from #123")
    - Move to the project board:
      ```bash
-     TRIAGE_OPTION_ID=<Status option ID for status:needs-triage from docs/agents/issue-tracker.md>
+     TRIAGE_OPTION_ID=<Status option ID for status:needs-triage from docs/agents/ISSUE_TRACKER.md>
      ITEM_ID=$(gh project item-add "$PROJECT_NUMBER" --owner "$OWNER" \
        --url "https://github.com/$OWNER/<repo>/issues/<new-issue-number>" --format json --jq '.id')
      if [ -z "$ITEM_ID" ]; then echo "Failed to add issue #<new-issue-number> to the project board"; exit 1; fi

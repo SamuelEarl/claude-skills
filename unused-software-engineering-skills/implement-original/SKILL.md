@@ -29,11 +29,11 @@ Fetch the issue from GitHub and extract:
 
 If the issue references a parent issue or related context, read those too.
 
-Before proceeding, check that `docs/agents/issue-tracker.md` exists. If it does not, stop and tell the user to run `/setup-ai-skills` first.
+Before proceeding, check that `docs/agents/ISSUE_TRACKER.md` exists. If it does not, stop and tell the user to run `/setup-ai-skills` first.
 
 ## Get GitHub project configuration
 
-Read `docs/agents/issue-tracker.md` and extract:
+Read `docs/agents/ISSUE_TRACKER.md` and extract:
 - `PROJECT_NUMBER` — from the `## Project board` section, e.g. `(#42)`
 - `OWNER` — from the git remote: `git remote get-url origin | sed -n 's#.*github.com[:/]\([^/]*\)/.*#\1#p'`
 - `IN_PROGRESS_OPTION_ID` — Status option ID for `status:in-progress`
@@ -75,7 +75,7 @@ Before beginning implementation:
    gh issue edit <issue-number> --add-label "status:in-progress"
    ```
 
-2. **Move to "In progress" column**. The Status field is **single-select**, so `--text` does not work — use `--single-select-option-id` with `IN_PROGRESS_OPTION_ID` from `docs/agents/issue-tracker.md`. The item id cannot be read from `gh issue view`; look it up on the board by issue number:
+2. **Move to "In progress" column**. The Status field is **single-select**, so `--text` does not work — use `--single-select-option-id` with `IN_PROGRESS_OPTION_ID` from `docs/agents/ISSUE_TRACKER.md`. The item id cannot be read from `gh issue view`; look it up on the board by issue number:
    ```bash
    ITEM_ID=$(gh project item-list "$PROJECT_NUMBER" --owner "$OWNER" --format json | jq -r '.items[] | select(.content.number==<issue-number>) | .id')
    gh project item-edit --id "$ITEM_ID" --project-id "$PROJECT_ID" --field-id "$FIELD_ID" --single-select-option-id "$IN_PROGRESS_OPTION_ID"
@@ -237,7 +237,7 @@ Files changed during implementation:
    - Remove `status:in-progress`: `gh issue edit <issue-number> --remove-label "status:in-progress"`
    - Add `status:in-review`: `gh issue edit <issue-number> --add-label "status:in-review"`
 
-3. **Move to "In review" column** using `IN_REVIEW_OPTION_ID` from `docs/agents/issue-tracker.md`. The Status field is **single-select**, so `--text` does not work — use `--single-select-option-id`. Look up the item id by issue number:
+3. **Move to "In review" column** using `IN_REVIEW_OPTION_ID` from `docs/agents/ISSUE_TRACKER.md`. The Status field is **single-select**, so `--text` does not work — use `--single-select-option-id`. Look up the item id by issue number:
    ```bash
    ITEM_ID=$(gh project item-list "$PROJECT_NUMBER" --owner "$OWNER" --format json | jq -r '.items[] | select(.content.number==<issue-number>) | .id')
    gh project item-edit --id "$ITEM_ID" --project-id "$PROJECT_ID" --field-id "$FIELD_ID" --single-select-option-id "$IN_REVIEW_OPTION_ID"

@@ -19,10 +19,10 @@ This is a prompt-driven skill, not a deterministic script. Explore, present what
 | File | Location | Purpose |
 | ---- | -------- | ------- |
 | `KANBAN_BOARD.md` | `docs/agents/KANBAN_BOARD.md` | Human-editable label config — edit this to add, rename, or recolor labels |
-| `issue-tracker.md` | `docs/agents/issue-tracker.md` | Issue tracker config and the label-to-column mapping skills read at runtime |
+| `ISSUE_TRACKER.md` | `docs/agents/ISSUE_TRACKER.md` | Issue tracker config and the label-to-column mapping skills read at runtime |
 | `domain.md` | `docs/agents/domain.md` | Domain doc layout |
 
-`KANBAN_BOARD.md` is the source of truth for labels. `issue-tracker.md` is what skills read — it holds the GitHub-generated option IDs that `KANBAN_BOARD.md` cannot. If you edit `KANBAN_BOARD.md` after setup, re-run this skill to regenerate `issue-tracker.md`.
+`KANBAN_BOARD.md` is the source of truth for labels. `ISSUE_TRACKER.md` is what skills read — it holds the GitHub-generated option IDs that `KANBAN_BOARD.md` cannot. If you edit `KANBAN_BOARD.md` after setup, re-run this skill to regenerate `ISSUE_TRACKER.md`.
 
 ## Process
 
@@ -87,9 +87,9 @@ Derive the columns from the unique values in the Column column of `docs/agents/K
 Show the user a draft of:
 
 - The `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` is being edited (see step 4 for selection rules).
-- The contents of `docs/agents/issue-tracker.md` and `docs/agents/domain.md`.
+- The contents of `docs/agents/ISSUE_TRACKER.md` and `docs/agents/domain.md`.
 
-When GitHub is the issue tracker and Section D was answered, the draft of `issue-tracker.md` should include a `## Project board` section with the confirmed title and columns. Leave the project number, URL, and Status option IDs as placeholders — they get filled in during step 5 after the project is created.
+When GitHub is the issue tracker and Section D was answered, the draft of `ISSUE_TRACKER.md` should include a `## Project board` section with the confirmed title and columns. Leave the project number, URL, and Status option IDs as placeholders — they get filled in during step 5 after the project is created.
 
 The `## Agent skills` block in CLAUDE.md/AGENTS.md should reference `KANBAN_BOARD.md` for labels:
 
@@ -120,7 +120,7 @@ The block:
 
 ### Issue tracker
 
-[one-line summary of where issues are tracked]. See `docs/agents/issue-tracker.md`.
+[one-line summary of where issues are tracked]. See `docs/agents/ISSUE_TRACKER.md`.
 
 ### Labels
 
@@ -133,12 +133,12 @@ Labels and column mappings are in `docs/agents/KANBAN_BOARD.md`. Status labels (
 
 Then write the docs files using the seed templates in this skill folder as a starting point:
 
-- [issue-tracker-github.md](./issue-tracker-github.md): GitHub issue tracker
-- [issue-tracker-gitlab.md](./issue-tracker-gitlab.md): GitLab issue tracker
-- [issue-tracker-local.md](./issue-tracker-local.md): local-markdown issue tracker
+- [ISSUE_TRACKER_GITHUB.md](./ISSUE_TRACKER_GITHUB.md): GitHub issue tracker
+- [ISSUE_TRACKER_GITLAB.md](./ISSUE_TRACKER_GITLAB.md): GitLab issue tracker
+- [ISSUE_TRACKER_LOCAL.md](./ISSUE_TRACKER_LOCAL.md): local-markdown issue tracker
 - [domain.md](./domain.md): domain doc consumer rules and layout
 
-For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.
+For "other" issue trackers, write `docs/agents/ISSUE_TRACKER.md` from scratch using the user's description.
 
 ### 5. Create the GitHub project board (GitHub only)
 
@@ -238,7 +238,7 @@ gh api graphql -f query='
 
 Replace the example options with the confirmed column list derived from the unique values in the Column column of `docs/agents/KANBAN_BOARD.md` (preserving order of first appearance). The response's `options` array gives the GitHub-generated IDs for each column — use them in step 5e.
 
-**5e. Update `docs/agents/issue-tracker.md`**
+**5e. Update `docs/agents/ISSUE_TRACKER.md`**
 
 Fill in the `## Project board` section with the project number and URL from step 5b.
 
