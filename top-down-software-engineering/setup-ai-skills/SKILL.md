@@ -146,13 +146,26 @@ Skip this step if the issue tracker isn't GitHub.
 
 **5a. Create labels**
 
-Create every label defined in `KANBAN_BOARD.md` using `gh label create`. Run one command per label:
+List the repo's existing labels first:
 
 ```
-gh label create "<name>" --color "<hex>" --description "<description>"
+gh label list --limit 200 --json name,color,description
 ```
 
-If a label already exists, use `gh label edit` instead.
+Compare each label in `KANBAN_BOARD.md` with the list.
+
+- **Missing:** create it:
+
+  ```
+  gh label create "<name>" --color "<hex without #>" --description "<description>"
+  ```
+
+- **Exists and matches** (same color, ignoring case and the `#`, and the same description): leave it alone.
+- **Exists but differs:** don't edit it yet. Show the user a table of every differing label, with its current color and description next to the `KANBAN_BOARD.md` values. Ask which to keep for each one:
+  - **Keep GitHub's:** change that row in `docs/agents/KANBAN_BOARD.md` to match GitHub, and leave the label alone.
+  - **Use KANBAN_BOARD.md's:** `gh label edit "<name>" --color "<hex without #>" --description "<description>"`
+
+Never edit or delete labels that aren't in `KANBAN_BOARD.md`.
 
 **5b. Create the project** (skip if the user chose an existing one)
 
