@@ -15,7 +15,13 @@ Infer the repo from `git remote -v`. The `gh` CLI does this automatically when r
 
 ## When a skill says "publish to the issue tracker"
 
-Create a GitHub issue.
+Create a GitHub issue, then add it to the project board straight away:
+
+```sh
+gh project item-add [project-number] --owner [owner] --url <issue-url> --format json --jq '.id'
+```
+
+Always run this, whether or not the board's auto-add workflow is on. It adds the issue if it isn't on the board yet, and prints its item ID either way. The item ID is what you need to set the issue's Status column.
 
 ## When a skill says "fetch the relevant ticket"
 
