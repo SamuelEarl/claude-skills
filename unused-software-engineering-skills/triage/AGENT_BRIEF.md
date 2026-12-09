@@ -119,7 +119,7 @@ Future similar requests require the maintainer to recall or search for the
 prior discussion.
 
 **Desired behavior:**
-Rejected feature requests should be documented in `.out-of-scope/<concept>.md`
+Rejected feature requests should be documented in `.out-of-scope/<CONCEPT>.md`
 files that capture the decision, reasoning, and links to all issues that
 requested the feature. When triaging new issues, these files should be
 checked for matches.

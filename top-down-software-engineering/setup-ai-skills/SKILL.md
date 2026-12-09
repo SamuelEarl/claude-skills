@@ -20,7 +20,7 @@ This is a prompt-driven skill, not a deterministic script. Explore, present what
 | ---- | -------- | ------- |
 | `KANBAN_BOARD.md` | `docs/agents/KANBAN_BOARD.md` | Human-editable label config — edit this to add, rename, or recolor labels |
 | `ISSUE_TRACKER.md` | `docs/agents/ISSUE_TRACKER.md` | Issue tracker config and the label-to-column mapping skills read at runtime |
-| `domain.md` | `docs/agents/domain.md` | Domain doc layout |
+| `DOMAIN.md` | `docs/agents/DOMAIN.md` | Domain doc layout |
 
 `KANBAN_BOARD.md` is the source of truth for labels. `ISSUE_TRACKER.md` is what skills read — it holds the GitHub-generated option IDs that `KANBAN_BOARD.md` cannot. If you edit `KANBAN_BOARD.md` after setup, re-run this skill to regenerate `ISSUE_TRACKER.md`.
 
@@ -32,7 +32,7 @@ Look at the repo to understand its starting state. Read whatever exists; don't a
 
 - Check `git remote -v` and `.git/config`. Is this a GitHub repo, and which one?
 - Check `AGENTS.md` and `CLAUDE.md` at the repo root. Does either exist? Is there already an `## Agent skills` section in either?
-- `CONTEXT.md` and `CONTEXT-MAP.md` at the repo root.
+- `CONTEXT.md` and `CONTEXT_MAP.md` at the repo root.
 - `docs/adr/` and any `src/*/docs/adr/` directories.
 - `docs/agents/`: does this skill's prior output already exist?
 - `.scratch/`: does this indicate a local-markdown issue tracker is in use?
@@ -72,7 +72,7 @@ Show the user the labels found in `docs/agents/KANBAN_BOARD.md` and ask them to 
 Confirm the layout:
 
 - **Single-context.** One `CONTEXT.md` and `docs/adr/` at the repo root. Most repos are this.
-- **Multi-context.** `CONTEXT-MAP.md` at the root pointing to per-context `CONTEXT.md` files (typically a monorepo).
+- **Multi-context.** `CONTEXT_MAP.md` at the root pointing to per-context `CONTEXT.md` files (typically a monorepo).
 
 **Section D: GitHub project board** (GitHub issue tracker only)
 
@@ -87,7 +87,7 @@ Derive the columns from the unique values in the Column column of `docs/agents/K
 Show the user a draft of:
 
 - The `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` is being edited (see step 4 for selection rules).
-- The contents of `docs/agents/ISSUE_TRACKER.md` and `docs/agents/domain.md`.
+- The contents of `docs/agents/ISSUE_TRACKER.md` and `docs/agents/DOMAIN.md`.
 
 When GitHub is the issue tracker and Section D was answered, the draft of `ISSUE_TRACKER.md` should include a `## Project board` section with the confirmed title and columns. Leave the project number, URL, and Status option IDs as placeholders — they get filled in during step 5 after the project is created.
 
@@ -128,7 +128,7 @@ Labels and column mappings are in `docs/agents/KANBAN_BOARD.md`. Status labels (
 
 ### Domain docs
 
-[one-line summary of layout, "single-context" or "multi-context"]. See `docs/agents/domain.md`.
+[one-line summary of layout, "single-context" or "multi-context"]. See `docs/agents/DOMAIN.md`.
 ```
 
 Then write the docs files using the seed templates in this skill folder as a starting point:
@@ -136,7 +136,7 @@ Then write the docs files using the seed templates in this skill folder as a sta
 - [ISSUE_TRACKER_GITHUB.md](./ISSUE_TRACKER_GITHUB.md): GitHub issue tracker
 - [ISSUE_TRACKER_GITLAB.md](./ISSUE_TRACKER_GITLAB.md): GitLab issue tracker
 - [ISSUE_TRACKER_LOCAL.md](./ISSUE_TRACKER_LOCAL.md): local-markdown issue tracker
-- [domain.md](./domain.md): domain doc consumer rules and layout
+- [DOMAIN.md](./DOMAIN.md): domain doc consumer rules and layout
 
 For "other" issue trackers, write `docs/agents/ISSUE_TRACKER.md` from scratch using the user's description.
 

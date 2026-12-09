@@ -9,9 +9,9 @@ The `.out-of-scope/` directory in a repo stores persistent records of rejected f
 
 ```
 .out-of-scope/
-├── dark-mode.md
-├── plugin-system.md
-└── graphql-api.md
+├── DARK_MODE.md
+├── PLUGIN_SYSTEM.md
+└── GRAPHQL_API.md
 ```
 
 One file per **concept**, not per issue. Multiple issues requesting the same thing are grouped under one file.
@@ -55,7 +55,7 @@ interface ThemeConfig {
 
 ### Naming the file
 
-Use a short, descriptive kebab-case name for the concept: `dark-mode.md`, `plugin-system.md`, `graphql-api.md`. The name should be recognizable enough that someone browsing the directory understands what was rejected without opening the file.
+Use a short, descriptive uppercase snake_case name for the concept: `DARK_MODE.md`, `PLUGIN_SYSTEM.md`, `GRAPHQL_API.md`. The name should be recognizable enough that someone browsing the directory understands what was rejected without opening the file.
 
 ### Writing the reason
 
@@ -72,8 +72,8 @@ The reason should be durable. Avoid referencing temporary circumstances ("we're 
 During triage (Step 1: Gather context), read all files in `.out-of-scope/`. When evaluating a new issue:
 
 - Check if the request matches an existing out-of-scope concept
-- Matching is by concept similarity, not keyword: "night theme" matches `dark-mode.md`
-- If there's a match, surface it to the maintainer: "This is similar to `.out-of-scope/dark-mode.md`. We rejected this before because [reason]. Do you still feel the same way?"
+- Matching is by concept similarity, not keyword: "night theme" matches `DARK_MODE.md`
+- If there's a match, surface it to the maintainer: "This is similar to `.out-of-scope/DARK_MODE.md`. We rejected this before because [reason]. Do you still feel the same way?"
 
 The maintainer may:
 
