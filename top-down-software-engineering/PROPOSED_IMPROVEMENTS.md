@@ -1,6 +1,6 @@
 # Proposed Updates to the Top-down Software Engineering Workflow
 
-I would like to improve the skills in this directory to use some of the concepts that the skills in the `audit-workflow` directory use. 
+I would like to improve the skills in the `top-down-software-engineering` directory to use some of the concepts that the skills in the `audit-workflow` directory use.
 
 These are a few ideas. Please suggest any other improvements that you think could be made and let's brainstorm these improvements together.
 
