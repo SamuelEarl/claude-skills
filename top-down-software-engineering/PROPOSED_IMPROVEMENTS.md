@@ -1,3 +1,5 @@
+**Prompt:** `Read top-down-software-engineering/PROPOSED_IMPROVEMENTS.md and let's brainstorm the improvements together.`
+
 # Proposed Updates to the Top-down Software Engineering Workflow
 
 I would like to improve the skills in the `top-down-software-engineering` directory to use some of the concepts that the skills in the `audit-workflow` directory use.
