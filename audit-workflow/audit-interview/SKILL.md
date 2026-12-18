@@ -11,7 +11,7 @@ Turn the user's audit idea into an `AUDIT_PLAN.md` that `/perform-audit` can run
 
 ## 1. Get the idea
 
-- If the user passed a draft file, read it. Otherwise ask: "What do you want to audit, and why now? Give me as much detail as you can."
+- If the user passed a draft file, read it and fill in every plan section it already answers before asking anything; the interview then covers only the gaps and anything you want to confirm. Otherwise ask: "What do you want to audit, and why now? Give me as much detail as you can."
 - Propose an audit name in kebab-case (e.g. `platform-audit`) and confirm it. The audit's folder is `docs/audits/<audit-name>/`.
 - If `AUDIT_PLAN.md` already exists there, ask whether to revise it or pick a new name.
 
@@ -36,16 +36,18 @@ Cover every section of the plan format:
 
 - [ ] Goal: what decision or outcome the audit should support
 - [ ] Scope and out of scope, including links to related audits
-- [ ] Areas: propose a split where each area fits in one fresh context window. Prefer a split where each area can get its verdicts on its own (by topic, not by comparison project). Give each area a finding-ID prefix (e.g. `SEC`) and a findings file name.
+- [ ] Areas: propose a split where each area fits in one fresh context window. Prefer a split where each area can get its verdicts on its own (by topic, not by comparison project). Give each area a finding-ID prefix (e.g. `SEC`), a findings file name, and any extra output files. When comparing against projects, offer a mapping pass as the first area. Put cross-cutting areas (checklists, ledgers) after the areas they draw on.
 - [ ] Compare against (optional): other projects or standards (e.g. OWASP ASVS, WCAG). Pin each one: a release tag and commit SHA, or a standard's version and level.
-- [ ] Evidence standard: what makes a finding done (e.g. `file:line` citations, permalinks at the pinned SHA, doc sections, scratch builds or runs only when sources don't settle it)
+- [ ] Evidence standard: what makes a finding done (e.g. `file:line` citations, permalinks at the pinned SHA, doc sections, scratch builds or runs only when sources don't settle it), and anything extra the fact-check should do
 - [ ] Verdicts: offer the default list in the format file and ask whether this audit needs different ones
-- [ ] Severity or priority scale: the default, or buckets that fit this audit (e.g. "must-have for launch")
+- [ ] Severity scale for defects, and buckets for feature gaps if the audit looks for features (e.g. Must-have for launch / Later / Skip). Explain the difference with an example: severity says how bad, the bucket says when, the verdict says what to do.
 - [ ] Fixed constraints that no verdict may challenge, and what is open to challenge
-- [ ] Decisions the user owns, and the questions the audit should answer with options and a recommendation
-- [ ] Method: sources to read, things to install or run, where scratch work lives (a folder outside the repo that won't be cleared), network access needed
+- [ ] Decisions the user owns, and the questions the audit should answer with options and a recommendation. Tag each one with the first area that covers it; it becomes a `Needs ADR` finding there.
+- [ ] Method: sources to read, things to install or run, a fallback if they fail, where scratch work lives (a folder outside the repo that won't be cleared), network access needed. Try any command you put in the Method (e.g. running the code under test) before pinning it, or mark it "untested".
 - [ ] Deliverables beyond the findings (e.g. a ledger, a checklist file, measurements)
 - [ ] Overlapping open issues and how findings affect them
+
+**Keep findings out of the plan.** If you spot a problem while exploring, write it into the area as a neutral question ("check how stock is reserved under concurrent orders"), never as a conclusion. The audit must find and prove it.
 
 Challenge vague words and propose a precise term. If the user settles a **domain** term (not an audit-process term), update `CONTEXT.md` right away using [CONTEXT_FORMAT.md](CONTEXT_FORMAT.md). Do not write ADRs: decisions about how the audit runs belong in the plan.
 
@@ -53,7 +55,7 @@ Challenge vague words and propose a precise term. If the user settles a **domain
 
 When the user says the interview is done:
 
-1. Check the plan against the format file. Every required section is filled, every area has an ID prefix and a findings file, and the area checklist is unticked.
+1. Check the plan against the format file. Every required section is filled, every area has an ID prefix and a findings file, the Areas bullets are neutral questions rather than findings, every owned decision names its area, and the area checklist is unticked.
 2. Set `Status: Ready`.
 3. Show the user a short summary: the areas in order, what they compare against, and anything still open.
 4. Tell the user the next step:
