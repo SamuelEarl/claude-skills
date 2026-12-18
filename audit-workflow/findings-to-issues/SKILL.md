@@ -16,7 +16,7 @@ Never change project code and never commit.
 - Read the plan given as the argument (a folder means its `AUDIT_PLAN.md`) and its `FINDINGS.md`. If no path was given, list `docs/audits/*/AUDIT_PLAN.md` and ask which one.
 - `docs/agents/ISSUE_TRACKER.md` and `docs/agents/KANBAN_BOARD.md` must exist. If either is missing, stop and tell the user to run `/setup-ai-skills`.
 - The repo must have a GitHub remote (BOARD.md, "Get the repo"). If not, stop.
-- Every label this run will use must exist: `category:audit`, the category labels of the drafted issues (`category:bug`, `category:feature`, `category:enhancement`) and the status labels. Check them all with `gh label list` before creating anything. If one is missing, stop and print the `gh label create` command from the labels table in `docs/agents/KANBAN_BOARD.md`. For `category:audit`:
+- Every label this run will use must exist: `category:audit`, the category labels of the drafted issues (`category:bug`, `category:feature`, `category:enhancement`) and the status labels. Check them all before creating anything (BOARD.md, "Check labels"). For `category:audit`:
   ```bash
   gh label create "category:audit" --color "ff5e00" --description "Audit tracking issue: links the audit's findings and the issues made from them"
   ```
@@ -40,7 +40,7 @@ Read each selected finding's detail file and decision notes, the ADRs they link 
 - **`Fix glossary`**: if review already updated `CONTEXT.md` and other issues cover the code, propose no issue (`None: glossary updated in review; code changes in #…`). If code must change, fold it into the issue that owns that code.
 - **Order the work.** Prefactoring comes first. An issue is blocked only by issues that truly gate it.
 - **Category:** any `Fix` in the group → `category:bug`. Otherwise `Adopt`, `Adapt`, `Fix glossary` and `Needs ADR` → `category:feature`.
-- **Column:** a finding with a severity, or in the Must-have for launch bucket, goes to Ready. `Later` goes to Backlog with `status:needs-triage`. A group takes the most urgent column of its findings. Put the bucket in the body. `Needs PRD` issues always go to Backlog, whatever their bucket, because they need `/requirements-clarification` first.
+- **Column:** a finding with a severity, or in the Must-have for launch bucket, goes to Ready. `Later` goes to Backlog with `status:needs-triage`. A group takes the most urgent column of its findings. Put the bucket in the body. `Needs PRD` issues always go to Backlog, whatever their bucket, because they need `/ideas-interview` first.
 - **AFK or HITL:** AFK issues can be built and merged without a human. HITL issues need one, e.g. for a design review. Prefer AFK. Backlog issues record it under Notes, since their label is `status:needs-triage`.
 
 ## 4. Quiz the user

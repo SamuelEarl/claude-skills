@@ -1,5 +1,0 @@
-interface:
-  display_name: "Requirements Clarification"
-  short_description: "Perform a deep interview about a design and write its docs"
-policy:
-  allow_implicit_invocation: false

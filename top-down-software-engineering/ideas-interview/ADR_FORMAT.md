@@ -1,6 +1,6 @@
 # ADR Format
 
-ADRs live in `docs/adr/` and use sequential numbering: `0001_SLUG.md`, `0002_SLUG.md`, etc.
+ADRs live in `docs/adr/` and use sequential numbering. If the repo already has ADRs, copy their file-name style exactly (e.g. `0002-order-status.md`). Otherwise use `0001_SLUG.md`, `0002_SLUG.md`, etc.
 
 Create the `docs/adr/` directory lazily — only when the first ADR is needed.
 
@@ -10,6 +10,20 @@ Create the `docs/adr/` directory lazily — only when the first ADR is needed.
 # {Short title of the decision}
 
 {1-3 sentences: what's the context, what did we decide, and why.}
+```
+
+An ADR written from an audit finding or an ideas interview starts with status frontmatter, then the `Source:` line directly below the title:
+
+```md
+---
+status: accepted
+---
+
+# {Short title of the decision}
+
+Source: <audit-name> finding <ID> | docs/ideas/<idea-name>/IDEAS.md
+
+{Context, decision and why.}
 ```
 
 That's it. An ADR can be a single paragraph. The value is in recording *that* a decision was made and *why* — not in filling out sections.

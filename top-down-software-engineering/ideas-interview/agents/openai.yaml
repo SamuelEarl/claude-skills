@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ideas Interview"
+  short_description: "Interview the user about one feature idea and write each decision to IDEAS.md"
+policy:
+  allow_implicit_invocation: false

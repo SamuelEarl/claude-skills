@@ -49,7 +49,7 @@ Use the glossary's terms. Link findings as `https://github.com/<owner>/<repo>/bl
 
 - [ORD-013: <title>](<link>#ord-013)
 
-Start with `/requirements-clarification`.
+Start with `/ideas-interview` and this issue's number.
 ```
 
 Leave out `## Notes` when it would be empty.

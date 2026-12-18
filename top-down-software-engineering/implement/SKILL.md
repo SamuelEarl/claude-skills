@@ -1,7 +1,7 @@
 ---
 name: implement
-description: Implement a single issue using test-driven development. Requires a GitHub issue link as input, extracts what to build and acceptance criteria, then drives a red-green-refactor loop scoped to that issue. Use when user wants to implement an issue, build a feature from a ticket, or TDD a specific issue.
-argument-hint: <GitHub-issue-link>
+description: Implement a single issue using test-driven development. Requires a GitHub issue number or link as input, extracts what to build and acceptance criteria, then drives a red-green-refactor loop scoped to that issue. Use when user wants to implement an issue, build a feature from a ticket, or TDD a specific issue.
+argument-hint: <issue number or link>
 disable-model-invocation: true
 ---
 
@@ -9,7 +9,16 @@ disable-model-invocation: true
 
 Implement a single issue using TDD.
 
-Issues in this project are **layer slices** (UI, API, or DB) built top-down. A **UI-layer** issue is built against a **stub that returns dummy data** — do not reach for the real API or DB; implement and test the UI down to the stub seam named in the issue. An **API** or **DB** issue replaces the stub the layer above it stands on. Honor the issue's `## Layer` and stub seam: build only that layer.
+There are two kinds of work issue:
+
+- **Layer slices** have a `## Layer` section (UI, API, or DB) and are built top-down. A **UI-layer** issue is built against a **stub that returns dummy data**: do not reach for the real API or DB; implement and test the UI down to the stub seam named in the issue. An **API** or **DB** issue replaces the stub the layer above it stands on. Honor the issue's `## Layer` and stub seam: build only that layer.
+  - A **Prefactoring** slice also has a `## Layer` section, but has no stub and replaces none. Build only the change it describes. Existing behavior must still work.
+  - A **Decision** slice has nothing to build. See the stop list under "Input".
+- **Audit work issues** have a `## What to change` section and no `## Layer`. Build the whole change, through every layer it touches, with no stubs. Read the findings and ADRs the issue links to first: they hold the evidence and the decisions. Respect `## Notes`: anything listed there as waiting for another area stays as it is.
+
+An issue with neither section (e.g. a bug report) is built as a whole change too.
+
+Board commands are in [BOARD.md](BOARD.md).
 
 Use /tdd where possible, at pre-agreed seams.
 
@@ -18,7 +27,7 @@ Run typechecking regularly, single test files regularly, and the full test suite
 
 ## Input
 
-The user must provide a GitHub issue link as an argument. If no link is provided, ask the user for it with these instructions:
+The user must provide a GitHub issue number or link as an argument. If neither is provided, ask the user for it with these instructions:
 
 **How to find the issue link:**
 1. Open the issue in GitHub
@@ -26,67 +35,30 @@ The user must provide a GitHub issue link as an argument. If no link is provided
 3. Select "Copy link"
 4. Paste that link here
 
-Fetch the issue from GitHub and extract:
-
-- **What to build** — the scope of this issue
-- **Acceptance criteria** — these become the behaviors to test
-- **Blocked by** — if blockers exist, check they've been completed before proceeding
-
-If the issue references a parent issue or related context, read those too.
-
 Before proceeding, check that `docs/agents/ISSUE_TRACKER.md` exists. If it does not, stop and tell the user to run `/setup-ai-skills` first.
 
-## Get GitHub project configuration
+Fetch the issue: `gh issue view <n> --json number,title,body,comments,labels,state,parent,blockedBy`. Stop if it is:
 
-Read `docs/agents/ISSUE_TRACKER.md` and extract:
-- `PROJECT_NUMBER` — from the `## Project board` section, e.g. `(#42)`
-- `OWNER` — from the git remote: `git remote get-url origin | sed -n 's#.*github.com[:/]\([^/]*\)/.*#\1#p'`
-- `IN_PROGRESS_OPTION_ID` — Status option ID for `status:in-progress`
-- `IN_REVIEW_OPTION_ID` — Status option ID for `status:in-review`
+- **Closed:** it is already done.
+- **`category:prd` or `category:audit`:** it holds other issues and has no work of its own. List its open sub-issues that nothing blocks (BOARD.md) and ask which one to implement.
+- **A Decision slice** (its `## Layer` section says Decision): the user answers it, not you. Show the question, its options and the recommendation, and say where the issue wants the answer recorded (an ADR, or a comment on the issue). Don't build anything or change the issue's status.
+- **`status:needs-triage`:** it is still in the Backlog. Ask the user whether it is ready to build, or should go through `/ideas-interview` first.
 
-If any option IDs are empty, `setup-ai-skills` did not complete successfully. Stop and tell the user to re-run `/setup-ai-skills`.
+Extract:
 
-Then fetch the project node ID and Status field ID via GraphQL (these are not cached):
+- **What to build** (or **What to change**): the scope of this issue
+- **Acceptance criteria**: these become the behaviors to test
+- **Blockers**: from two places, because older issues only have the second:
+  - `.blockedBy.nodes[]` in the JSON
+  - The `## Blocked by` section of the body. Check each number's state with `gh issue view <m> --json state,title`.
 
-```bash
-PROJECT_DATA=$(gh api graphql -f query='
-  query($owner: String!, $number: Int!) {
-    user(login: $owner) {
-      projectV2(number: $number) {
-        id
-        fields(first: 20) {
-          nodes {
-            ... on ProjectV2SingleSelectField { id name }
-          }
-        }
-      }
-    }
-  }
-' -f owner="$OWNER" -F number="$PROJECT_NUMBER")
-PROJECT_ID=$(echo "$PROJECT_DATA" | jq -r '.data.user.projectV2.id')
-FIELD_ID=$(echo "$PROJECT_DATA" | jq -r '.data.user.projectV2.fields.nodes[] | select(.name=="Status") | .id')
-```
+If any blocker is still open, stop and tell the user which. Continue only if they say to.
 
-If the owner is an org, replace `user` with `organization` in the query.
+If the issue has a parent or links to related context, read those too. For a layer slice, read the parent PRD and the slice it is blocked by.
 
 ## Update issue status
 
-Before beginning implementation:
-
-1. **Update labels** — read the issue labels to determine whether `status:ready-for-agent` or `status:ready-for-human` is set, then remove it and add `status:in-progress`:
-   ```bash
-   gh issue edit <issue-number> --remove-label "status:ready-for-agent"
-   # or: gh issue edit <issue-number> --remove-label "status:ready-for-human"
-   gh issue edit <issue-number> --add-label "status:in-progress"
-   ```
-
-2. **Move to "In progress" column**. The Status field is **single-select**, so `--text` does not work — use `--single-select-option-id` with `IN_PROGRESS_OPTION_ID` from `docs/agents/ISSUE_TRACKER.md`. Get the item ID with `gh project item-add`: it adds the issue to the board if it is missing and returns its item ID either way (`gh project item-list` only returns 30 items, so do not use it). If `ITEM_ID` is empty, stop and tell the user. Do not carry on silently:
-   ```bash
-   ITEM_ID=$(gh project item-add "$PROJECT_NUMBER" --owner "$OWNER" \
-     --url "https://github.com/$OWNER/<repo>/issues/<issue-number>" --format json --jq '.id')
-   if [ -z "$ITEM_ID" ]; then echo "Failed to add issue #<issue-number> to the project board"; exit 1; fi
-   gh project item-edit --id "$ITEM_ID" --project-id "$PROJECT_ID" --field-id "$FIELD_ID" --single-select-option-id "$IN_PROGRESS_OPTION_ID"
-   ```
+Get the repo and the board configuration (BOARD.md). Before beginning implementation, change the issue's status to `status:in-progress`, which also moves it to the In progress column with `IN_PROGRESS_OPTION_ID` (BOARD.md, "Change an issue's status").
 
 ## When You Encounter Errors
 
@@ -124,16 +96,8 @@ Files changed during implementation:
 - `path/to/file3.ts` - Updated to integrate with X
 ```
 
-2. **Update labels** on the issue:
-   - Remove `status:in-progress`: `gh issue edit <issue-number> --remove-label "status:in-progress"`
-   - Add `status:in-review`: `gh issue edit <issue-number> --add-label "status:in-review"`
+   Add it to the current body; don't replace the rest. If the issue already has this section, update it.
 
-3. **Move to "In review" column** using `IN_REVIEW_OPTION_ID` from `docs/agents/ISSUE_TRACKER.md`. The Status field is **single-select**, so `--text` does not work — use `--single-select-option-id`. Look up the item id by issue number:
-   ```bash
-   ITEM_ID=$(gh project item-add "$PROJECT_NUMBER" --owner "$OWNER" \
-     --url "https://github.com/$OWNER/<repo>/issues/<issue-number>" --format json --jq '.id')
-   if [ -z "$ITEM_ID" ]; then echo "Failed to add issue #<issue-number> to the project board"; exit 1; fi
-   gh project item-edit --id "$ITEM_ID" --project-id "$PROJECT_ID" --field-id "$FIELD_ID" --single-select-option-id "$IN_REVIEW_OPTION_ID"
-   ```
+2. **Change the issue's status** to `status:in-review`, which also moves it to the In review column with `IN_REVIEW_OPTION_ID` (BOARD.md, "Change an issue's status").
 
-4. **Inform the user**: "Implementation complete. The issue has been documented and labeled for QA. You can now run `/qa <issue-link>` to perform quality assurance."
+3. **Inform the user**: "Implementation complete. The issue has been documented and labeled for QA. You can now run `/qa #<issue-number>` to perform quality assurance."

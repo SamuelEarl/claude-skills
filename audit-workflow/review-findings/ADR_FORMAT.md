@@ -12,7 +12,7 @@ Create the `docs/adr/` directory lazily — only when the first ADR is needed.
 {1-3 sentences: what's the context, what did we decide, and why.}
 ```
 
-An ADR written from an audit finding starts with status frontmatter, then the `Source:` line directly below the title:
+An ADR written from an audit finding or an ideas interview starts with status frontmatter, then the `Source:` line directly below the title:
 
 ```md
 ---
@@ -21,7 +21,7 @@ status: accepted
 
 # {Short title of the decision}
 
-Source: <audit-name> finding <ID>
+Source: <audit-name> finding <ID> | docs/ideas/<idea-name>/IDEAS.md
 
 {Context, decision and why.}
 ```

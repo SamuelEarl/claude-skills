@@ -50,7 +50,7 @@ Skip Section C if there is no monorepo. Skip Section D if the issue tracker isn'
 
 **Section A: Issue tracker**
 
-> The "issue tracker" is where issues live for this repo. Skills like `interview-to-prd`, `prd-to-issues`, `implement`, and `qa` read from and write to it. They need to know whether to call `gh issue create`, write a markdown file under `.scratch/`, or follow some other workflow you describe. Pick the place you actually track work for this repo.
+> The "issue tracker" is where issues live for this repo. Skills like `ideas-to-prd`, `prd-to-issues`, `implement`, and `qa` read from and write to it. They need to know whether to call `gh issue create`, write a markdown file under `.scratch/`, or follow some other workflow you describe. Pick the place you actually track work for this repo.
 
 Default: these skills were designed for GitHub. If a `git remote` points at GitHub, propose that. If it points at GitLab, propose GitLab. Otherwise, offer:
 
@@ -67,7 +67,7 @@ Show the user the labels found in `docs/agents/KANBAN_BOARD.md` and ask them to 
 
 **Section C: Domain docs**
 
-> Some skills (`improve-codebase-architecture`, `diagnose`, `tdd`) read a `CONTEXT.md` file to learn the project's domain language, and `docs/adr/` for past architectural decisions. They need to know whether the repo has one global context or multiple (e.g. a monorepo with separate frontend/backend contexts) so they look in the right place.
+> Some skills (`ideas-interview`, `prd-to-issues`, `tdd`) read a `CONTEXT.md` file to learn the project's domain language, and `docs/adr/` for past architectural decisions. They need to know whether the repo has one global context or multiple (e.g. a monorepo with separate frontend/backend contexts) so they look in the right place.
 
 Confirm the layout:
 

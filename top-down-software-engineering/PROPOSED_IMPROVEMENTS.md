@@ -1,12 +1,10 @@
-**Prompt:** `Read top-down-software-engineering/PROPOSED_IMPROVEMENTS.md and let's brainstorm the improvements together.`
-
 # Proposed Updates to the Top-down Software Engineering Workflow
 
 I would like to improve the skills in the `top-down-software-engineering` directory to use some of the concepts that the skills in the `audit-workflow` directory use.
 
 These are a few ideas. Please suggest any other improvements that you think could be made and let's brainstorm these improvements together.
 
-1. Combine the `/requirements-clarification` and `/summarize` skills into one skill named `/ideas-interview`. The output would be an `IDEAS.md` file. This would be similar to the `/audit-interview` skill.
+1. Combine the `/requirements-clarification` and `/summarize` skills into one skill named `/ideas-interview`. The new `/ideas-interview` skill could also take an `IDEAS_DRAFT.md` file as input. The output would be an `IDEAS.md` file. This would be similar to the `/audit-interview` skill.
 2. The `/requirements-to-prd` skill should be renamed to `/ideas-to-prd` and should take an `IDEAS.md` file as input instead of a `REQUIREMENTS_CLARIFICATION_SUMMARY.md` file. 
 3. Should the PRD use sub-issues, like the Audit Workflow does?
 4. `/ideas-interview` should write each decision to `IDEAS.md` as soon as it is made, not keep decisions in the conversation until the end. This is how the audit-workflow skills work: `/audit-interview` updates `AUDIT_PLAN.md` after each decision and adds it to the plan's Interview log, with the alternatives the user rejected, and `/review-findings` records each decision before asking the next question. Nothing is lost if the conversation is compacted or stops early, and a later session can resume from the file.
