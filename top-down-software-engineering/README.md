@@ -29,11 +29,12 @@ It takes one feature from a rough idea to finished, tested code. You make the de
 |---|---|---|---|
 | 1 | `/ideas-interview` | Answer questions about your idea | `IDEAS.md`, with every decision |
 | 2 | `/ideas-to-prd` | Review the PRD | A PRD issue on GitHub |
-| 3 | `/prd-to-issues` | Approve the list of slices | One issue per slice, under the PRD |
-| 4 | `/implement` | Run it once per slice | Code and tests for that slice |
-| 5 | `/qa` | Test the slice and close it | A closed slice, and a closed PRD after the last one |
+| 3 | `/prd-to-issues` | Approve the list of slices | One issue per slice*, under the PRD |
+| 4 | `/implement` | Run it once per issue | Code and tests for that issue |
+| 5 | `/qa` | Test the issue's code and close the issue | A closed issue, and a closed PRD after the last one |
 
-Run steps 1 to 3 once per feature. Then repeat steps 4 and 5 for each slice.
+- *A slice is one issue. `/prd-to-issues` splits the PRD into small pieces called slices and creates one GitHub issue for each.
+- Run steps 1 to 3 once per feature. Then repeat steps 4 and 5 for each issue that step 3 created, except decision slices (explained below).
 
 ### Words used here
 
