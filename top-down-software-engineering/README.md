@@ -131,17 +131,34 @@ In the board's table view, click **+** in the rightmost column header. Under "Hi
 
 ## The workflow, step by step
 
-The example in each step follows one feature, "team members", from idea to closed PRD. Its issue numbers are made up.
-
-**Start a fresh session for each step, and for each slice.** Everything the next step needs is in the files and issues, so nothing is lost, and the agent works better with an uncluttered context. Run `/implement` and `/qa` for the same slice in separate sessions too.
+Start a fresh session for each step, and for each slice. Everything the next step needs is recorded in the files and issues, so nothing is lost, and the agent works better with an uncluttered context. Run `/implement` and `/qa` for the same slice in separate sessions too.
 
 None of the workflow skills commit your code. Each step below says when to do it yourself.
 
-### Step 1: `/ideas-interview`
+### Step 1: Flesh out your ideas
 
-**When:** you have an idea for a feature, however rough.
+You have an idea for an app, feature or refactor and now you need to flesh it out in detail with your AI assistant. The result will be an `IDEAS.md` file that will be used to create a Product Requirements Document (PRD).
 
-**Run one of these:**
+### Create a new branch
+If things go completely wrong, this will enable you to destroy this branch and start again.
+
+### Run Claude Code in a Docker Sandbox
+See the instructions under the heading “Run Claude Code in a Docker Sandbox”.
+
+### Clear the context window
+Clear the context window with the `/clear` command before starting this stage.
+
+### Select the higher (thinking) model
+Select Opus - the second to last version: 
+
+`/model claude-opus-5-5`
+
+Refer to the section “How to use the models that are one version behind the latest” in this doc.
+
+### Invoke the `/ideas-interview` skill
+The `/ideas-interview` skill forces you to think through the details of your ideas.
+
+Run one of following commands:
 
 ```
 /ideas-interview Owners should be able to invite people to their team
@@ -150,60 +167,84 @@ None of the workflow skills commit your code. Each step below says when to do it
 /ideas-interview #57
 ```
 
-You can give it an idea, a draft file, an `IDEAS.md` to carry on with, or a GitHub issue. Without any of these, it asks you for one.
+You can pass it an idea written as a statement, the path to an `IDEAS_DRAFT.md` file, the path to an `IDEAS.md` file to continue working through "Later ideas", or a GitHub issue number. If you do not pass any of these, it will ask you for one.
 
 **What happens:**
 
-1. If your idea holds several features, you pick one. The others are saved under "Later ideas".
+1. If your idea holds several features, then you will pick one. The others will be saved in the "Later ideas" table in the `IDEAS.md` file.
 2. It reads your code and documents, so it doesn't ask what it can find out.
 3. It creates `docs/ideas/<idea-name>/IDEAS.md`.
 4. It asks one question at a time, each with a recommended answer. If you gave it a draft, it checks **every** statement with you.
-5. It saves each answer before asking the next question.
+5. It saves each answer to the `IDEAS.md` file before asking the next question.
 
 It may also add terms to your glossary (`CONTEXT.md`), and offer to record a big decision as an ADR (architecture decision record) in `docs/adr/`.
 
 **Check the result:** the file says `Status: Ready`, "Open questions" says `None`, and nothing is marked `(unconfirmed)`.
 
-**Then:** commit and push the files it lists, because the PRD links to them.
+### Commit your code
+This interview stage can take a long time to work through. When you feel good about the documentation that has been created, then commit your code. You will create a new branch in the implementation stage before you start generating any code.
 
-> **Example.** The draft says owners invite people and pay for each member. You choose "team members", and "billing" becomes a later idea. One question is "What happens if the only owner leaves?" You decide that it isn't allowed. The result is `docs/ideas/team-members/IDEAS.md`.
 
-### Step 2: `/ideas-to-prd`
+## Step 2: Create a Product Requirements Document (PRD)
 
-**When:** your `IDEAS.md` is `Ready`.
+You will create a markdown file (the PRD) to describe the expected outcomes, including user stories and implementation notes.
 
-**Run:**
+### Clear the context window
+
+### Select the higher (thinking) model
+
+### Invoke the `/ideas-to-prd` skill
+
+When your `IDEAS.md` is `Ready`, invoke the following command:
 
 ```
-/ideas-to-prd docs/ideas/team-members/IDEAS.md
+/ideas-to-prd path/to/IDEAS.md
 ```
 
-**What happens:**
-
-1. It looks for points that are still undecided. If it finds any, it lists them and recommends going back to `/ideas-interview`. You can also carry on, and the PRD will list them as "Not decided yet".
-2. It writes the PRD to a file next to `IDEAS.md`, for example `PRD_TEAM_MEMBERS.md`. Nothing is on GitHub yet.
-3. **You review that file.** Edit it directly or ask for changes. To skip a later-idea issue, delete its section at the end of the file.
+1. This skill looks for points that are still undecided. If it finds any, it lists them and recommends going back to `/ideas-interview`. Or you can move forward, and the PRD will list them as "Not decided yet".
+2. It writes the PRD to a file next to `IDEAS.md`, for example `PRD_NAME_OF_IDEA.md`. Nothing will be posted to GitHub yet.
+3. You review the PRD file. Edit it directly or ask for changes. To skip a "Later ideas" issue, delete its section at the end of the file.
 4. When you say yes, it publishes exactly what the file says:
-   - The PRD, in the **Ready** column
+   - The PRD, in the **Ready** column of the kanban board
    - One issue for each later idea, in the **Backlog** column
 
-**Check the result:** the file says `Published: #<number>`, and the PRD is on the board.
+### Review the PRD
 
-**Then:** commit and push the files it lists. From now on the GitHub issue is the current version of the PRD, and the file is a record.
+The file says `Published: #<number>`, and the PRD is on the kanban board.
 
-> **Example.** You read `PRD_TEAM_MEMBERS.md`, fix one sentence and say yes. The PRD becomes issue #42, and "Billing" becomes issue #43 in the Backlog.
+### Commit your code
 
-### Step 3: `/prd-to-issues`
+From now on the GitHub issue is the current version of the PRD, and the file is a record.
 
-**When:** the PRD is published.
 
-**Run:**
+## Step 3: Create issues on your kanban board
+
+This skill will break the PRD down into independently-workable GitHub issues. Each issue should be a UI-first layered slice: small enough to implement without getting blocked, but complete enough to be demo-able on its own. When necessary, each slice will include a UI layer, an API layer, and a DB layer in the slice. The UI will be built first against stubs returning dummy data, then build the API, then the DB.
+
+The UI-first approach is a top-down approach to development and works well for visual learners where you can test each layer in the slice (UI → API → DB) from the user’s perspective before implementing and testing the next layer in the slice.
+
+The /prd-to-issues skill will guide you through this process. It helps you identify the right granularity for your slices, spot dependency relationships, and distinguish between human-in-the-loop (HITL) and away-from-keyboard (AFK) work.
+
+### Clear the context window
+Clear the context window with the /clear command before starting this stage.
+
+### Select the higher (thinking) model
+
+### Invoke the `/prd-to-issues` skill
+
+Invoke the `/prd-to-issues` skill and pass it the link to the PRD in GitHub or the issue number, like this:
 
 ```
+/prd-to-issues https://<github-prd-issue-link>
 /prd-to-issues #42
 ```
 
-**What happens:**
+**How to find the issue link:**
+1. Open the PRD issue in GitHub
+2. Click the "Issue body actions" button at the top of the issue (i.e. the three dots at the top of the issue)
+3. Select "Copy link"
+4. Paste that link after `/prd-to-issues` in Claude Code
+
 
 1. It reads the PRD and your code, and asks about anything still undecided. If you can't answer yet, it suggests a decision slice.
 2. It shows a numbered list of slices. Each has a layer, whether it is AFK or HITL, what it stubs and what blocks it.
@@ -213,8 +254,6 @@ It may also add terms to your glossary (`CONTEXT.md`), and offer to record a big
 **Check the result:** the PRD issue lists the slices under "Sub-issues". Blocked slices have a "Blocked" icon on the board.
 
 **Then:** build the slice it suggests.
-
-> **Example.** It creates three slices: #44, the members screen with three made-up members (UI); #45, the real member list and invitations, kept in memory (API, blocked by #44); and #46, members saved in the database (DB, blocked by #45).
 
 **If there is a decision slice:** there is nothing to build, so it skips `/implement` and `/qa`. If you run `/implement` on it by mistake, it shows you the question and stops. Answer it yourself:
 
