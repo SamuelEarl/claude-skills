@@ -20,7 +20,7 @@ If `gh repo view` fails, the repo has no GitHub remote or gh can't reach it. Sto
 
 ## Get the board configuration
 
-Read `docs/agents/ISSUE_TRACKER.md` and extract:
+Read `records/agents/ISSUE_TRACKER.md` and extract:
 
 - `PROJECT_NUMBER`: from the `## Project board` section, e.g. `(#42)`
 - From the `## Label to column mapping` table, the Status option ID of each status label you will use:
@@ -66,7 +66,7 @@ If `PROJECT_ID` or `FIELD_ID` is empty or `null`, stop and tell the user.
 gh label list --limit 200 --json name --jq '.[].name'
 ```
 
-Without `--limit`, gh returns only 30 labels. Check every label you will use before creating or changing anything. If one is missing, stop and print its `gh label create` command, with the color (without the `#`) and description from the labels tables in `docs/agents/KANBAN_BOARD.md`:
+Without `--limit`, gh returns only 30 labels. Check every label you will use before creating or changing anything. If one is missing, stop and print its `gh label create` command, with the color (without the `#`) and description from the labels tables in `records/agents/KANBAN_BOARD.md`:
 
 ```bash
 gh label create "<name>" --color "<hex without #>" --description "<description>"
@@ -114,7 +114,7 @@ gh issue view <n> --json state,labels,blockedBy,projectItems --jq '{
 }'
 ```
 
-The project title is in the `## Project board` section of `docs/agents/ISSUE_TRACKER.md`, next to the number. An empty `column` means the issue isn't on the board, or is on it with no column.
+The project title is in the `## Project board` section of `records/agents/ISSUE_TRACKER.md`, next to the number. An empty `column` means the issue isn't on the board, or is on it with no column.
 
 Compare `column` with the column of the issue's status label in the `## Label to column mapping` table. Move the issue only if they differ.
 

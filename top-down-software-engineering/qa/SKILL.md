@@ -29,17 +29,17 @@ Board commands are in [BOARD.md](BOARD.md).
 
 #### 1. Check the setup
 
-Check that `docs/agents/ISSUE_TRACKER.md` exists. If it does not, stop and tell the user to run `/setup-ai-skills` first.
+Check that `records/agents/ISSUE_TRACKER.md` exists. If it does not, stop and tell the user to run `/setup-ai-skills` first.
 
 Get the repo and the board configuration (BOARD.md).
 
 #### 2. Fetch the issue and gather context
 
 1. Fetch the issue: `gh issue view <n> --json number,title,body,comments,labels,state,parent`
-2. **Check its state and label.** If it is closed, stop and tell the user. If it is a **Decision** slice (in its `## Layer` section), there is no code to review: stop, and tell the user to record the decision where the issue says and then close it. If its label isn't `status:in-review`, tell the user what it is and ask whether to carry on.
+2. **Check its state and label.** If it is closed, stop and tell the user. If its label isn't `status:in-review`, tell the user what it is and ask whether to carry on.
 3. **Find the "Agent QA" section** and extract the list of files that were changed. If the section is missing, tell the user that this issue was not prepared for QA (it needs to go through `/implement` first), and stop.
 4. **Compare that list with the code**: `git status`, and the diff or commits for this issue. Review files that belong to this issue even if the list leaves them out, and tell the user about any difference.
-5. **Read the context:** the parent issue (for a slice, its PRD), `docs/agents/DOMAIN.md` if it exists, and the `CONTEXT.md` and ADRs it points to.
+5. **Read the context:** the parent issue (for a slice, its PRD), `records/agents/DOMAIN.md` if it exists, and the `CONTEXT.md` and ADRs it points to.
 
 If the issue already has a "Human QA Plan" or "Agent Code Review Findings" section, this is a re-run. Read them; step 11 replaces them. If there is a plan, ask whether the Human QA is done. If it is, take the result to step 12 ("When the user comes back") instead of reviewing again.
 

@@ -6,7 +6,7 @@ How the engineering skills should read this repo's domain documentation.
 
 - `CONTEXT.md` at the repo root, or
 - `CONTEXT_MAP.md` at the repo root if it exists. It points at one `CONTEXT.md` per context. Read each one relevant to the topic.
-- `docs/adr/`: read ADRs that touch the area you're about to work in. In multi-context repos, also check `src/<context>/docs/adr/` for context-scoped decisions.
+- `records/adr/`: read ADRs that touch the area you're about to work in. In multi-context repos, also check `src/<context>/records/adr/` for context-scoped decisions.
 
 If any of these files don't exist, proceed silently. Don't flag their absence and don't suggest creating them upfront. The producer skill (`/ideas-interview`) creates them when terms or decisions get resolved.
 
@@ -17,7 +17,7 @@ Single-context repo (most repos):
 ```
 /
 ├── CONTEXT.md
-├── docs/adr/
+├── records/adr/
 │   ├── 0001_EVENT_SOURCED_ORDERS.md
 │   └── 0002_POSTGRES_FOR_WRITE_MODEL.md
 └── src/
@@ -28,14 +28,14 @@ Multi-context repo (presence of `CONTEXT_MAP.md` at the root):
 ```
 /
 ├── CONTEXT_MAP.md
-├── docs/adr/                          ← system-wide decisions
+├── records/adr/                          ← system-wide decisions
 └── src/
     ├── ordering/
     │   ├── CONTEXT.md
-    │   └── docs/adr/                  ← context-specific decisions
+    │   └── records/adr/                  ← context-specific decisions
     └── billing/
         ├── CONTEXT.md
-        └── docs/adr/
+        └── records/adr/
 ```
 
 ## Use the glossary's vocabulary

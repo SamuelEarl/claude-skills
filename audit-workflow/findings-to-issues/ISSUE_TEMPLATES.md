@@ -49,7 +49,7 @@ Use the glossary's terms. Link findings as `https://github.com/<owner>/<repo>/bl
 
 - [ORD-013: <title>](<link>#ord-013)
 
-Start with `/ideas-interview` and this issue's number.
+To plan it, copy this issue, with its link, into `records/ideas/<idea-name>/IDEAS_DRAFT.md`, and run `/ideas-interview` on that file. Close this issue once the PRD is published, with a comment that links to it.
 ```
 
 Leave out `## Notes` when it would be empty.

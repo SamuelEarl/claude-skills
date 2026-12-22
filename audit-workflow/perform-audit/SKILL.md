@@ -1,6 +1,6 @@
 ---
 name: perform-audit
-description: Perform one area of an audit from docs/audits/<audit-name>/AUDIT_PLAN.md, write its findings file with cited evidence and proposed verdicts, and fact-check it with a separate agent. Use when the user wants to run, continue or resume an audit planned with /audit-interview.
+description: Perform one area of an audit from records/audits/<audit-name>/AUDIT_PLAN.md, write its findings file with cited evidence and proposed verdicts, and fact-check it with a separate agent. Use when the user wants to run, continue or resume an audit planned with /audit-interview.
 argument-hint: "path/to/AUDIT_PLAN.md or audit folder [AREA-PREFIX]"
 disable-model-invocation: true
 ---
@@ -13,7 +13,7 @@ Never change project code, `CONTEXT.md` or ADRs, never create GitHub issues, and
 
 ## 1. Pick the area
 
-- Read the plan given as the argument (a folder means its `AUDIT_PLAN.md`). If no path was given, list `docs/audits/*/AUDIT_PLAN.md` and ask which one.
+- Read the plan given as the argument (a folder means its `AUDIT_PLAN.md`). If no path was given, list `records/audits/*/AUDIT_PLAN.md` and ask which one.
 - If the plan says `Status: Draft`, stop and tell the user to finish `/audit-interview`.
 - Use the area the user named (by prefix, e.g. `SEC`). Otherwise use the first unticked area in `## Areas`. If every area is ticked, tell the user the audit is done and to run `/review-findings`.
 - Tell the user which area you're auditing and what it covers.
@@ -22,7 +22,7 @@ Never change project code, `CONTEXT.md` or ADRs, never create GitHub issues, and
 
 From the plan, read everything: background (and the draft it links), evidence standard, fact-check, verdicts, severity, buckets, fixed constraints, decisions the user owns, and method. Also read:
 
-- `CONTEXT.md` (or `CONTEXT_MAP.md`) and `docs/adr/`
+- `CONTEXT.md` (or `CONTEXT_MAP.md`) and `records/adr/`
 - `FINDINGS.md` and the other findings files, if they exist, so you don't repeat a finding from another area. Link to it instead.
 
 ## 3. Prepare the sources

@@ -1,6 +1,6 @@
 ---
 name: audit-interview
-description: Interview the user about an audit they want to run, then write docs/audits/<audit-name>/AUDIT_PLAN.md for /perform-audit. Accepts an optional draft file with rough audit ideas. Use when the user wants to plan an audit (code, architecture, security, accessibility, platform comparison) or start the audit workflow.
+description: Interview the user about an audit they want to run, then write records/audits/<audit-name>/AUDIT_PLAN.md for /perform-audit. Accepts an optional draft file with rough audit ideas. Use when the user wants to plan an audit (code, architecture, security, accessibility, platform comparison) or start the audit workflow.
 argument-hint: "[path/to/AUDIT_DRAFT.md]"
 disable-model-invocation: true
 ---
@@ -12,7 +12,7 @@ Turn the user's audit idea into an `AUDIT_PLAN.md` that `/perform-audit` can run
 ## 1. Get the idea
 
 - If the user passed a draft file, read it and fill in every plan section it already answers before asking anything; the interview then covers only the gaps and anything you want to confirm. Otherwise ask: "What do you want to audit, and why now? Give me as much detail as you can."
-- Propose an audit name in kebab-case (e.g. `platform-audit`) and confirm it. The audit's folder is `docs/audits/<audit-name>/`.
+- Propose an audit name in kebab-case (e.g. `platform-audit`) and confirm it. The audit's folder is `records/audits/<audit-name>/`.
 - If `AUDIT_PLAN.md` already exists there, ask whether to revise it or pick a new name.
 
 ## 2. Explore before asking
@@ -20,13 +20,13 @@ Turn the user's audit idea into an `AUDIT_PLAN.md` that `/perform-audit` can run
 Read what already answers questions, so you don't ask them:
 
 - `CONTEXT.md` (or `CONTEXT_MAP.md` and the context files it points to) for domain terms
-- `docs/adr/` for decisions the audit must respect or may challenge
+- `records/adr/` for decisions the audit must respect or may challenge
 - The code, READMEs and TODO notes in the area being audited
-- Other audits in `docs/audits/`, and open GitHub issues that overlap this audit (`gh issue list --search "<keywords>"`)
+- Other audits in `records/audits/`, and open GitHub issues that overlap this audit (`gh issue list --search "<keywords>"`)
 
 ## 3. Start the plan file early
 
-Once the name is settled, create `docs/audits/<audit-name>/AUDIT_PLAN.md` from [AUDIT_PLAN_FORMAT.md](AUDIT_PLAN_FORMAT.md) with `Status: Draft`. Update it after each decision, so nothing is lost if the conversation is compacted. Add each decision to the Interview log, with the alternatives the user rejected.
+Once the name is settled, create `records/audits/<audit-name>/AUDIT_PLAN.md` from [AUDIT_PLAN_FORMAT.md](AUDIT_PLAN_FORMAT.md) with `Status: Draft`. Update it after each decision, so nothing is lost if the conversation is compacted. Add each decision to the Interview log, with the alternatives the user rejected.
 
 ## 4. Interview
 
@@ -61,7 +61,7 @@ When the user says the interview is done:
 4. Tell the user the next step:
 
 ```
-/perform-audit docs/audits/<audit-name>/AUDIT_PLAN.md
+/perform-audit records/audits/<audit-name>/AUDIT_PLAN.md
 ```
 
 `/perform-audit` runs one area per session and picks the next unticked area by itself, so the user can clear context between runs.

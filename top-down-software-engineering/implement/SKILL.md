@@ -13,7 +13,6 @@ There are two kinds of work issue:
 
 - **Layer slices** have a `## Layer` section (UI, API, or DB) and are built top-down. A **UI-layer** issue is built against a **stub that returns dummy data**: do not reach for the real API or DB; implement and test the UI down to the stub seam named in the issue. An **API** or **DB** issue replaces the stub the layer above it stands on. Honor the issue's `## Layer` and stub seam: build only that layer.
   - A **Prefactoring** slice also has a `## Layer` section, but has no stub and replaces none. Build only the change it describes. Existing behavior must still work.
-  - A **Decision** slice has nothing to build. See the stop list under "Input".
 - **Audit work issues** have a `## What to change` section and no `## Layer`. Build the whole change, through every layer it touches, with no stubs. Read the findings and ADRs the issue links to first: they hold the evidence and the decisions. Respect `## Notes`: anything listed there as waiting for another area stays as it is.
 
 An issue with neither section (e.g. a bug report) is built as a whole change too.
@@ -35,14 +34,13 @@ The user must provide a GitHub issue number or link as an argument. If neither i
 3. Select "Copy link"
 4. Paste that link here
 
-Before proceeding, check that `docs/agents/ISSUE_TRACKER.md` exists. If it does not, stop and tell the user to run `/setup-ai-skills` first.
+Before proceeding, check that `records/agents/ISSUE_TRACKER.md` exists. If it does not, stop and tell the user to run `/setup-ai-skills` first.
 
 Fetch the issue: `gh issue view <n> --json number,title,body,comments,labels,state,parent,blockedBy`. Stop if it is:
 
 - **Closed:** it is already done.
 - **`category:prd` or `category:audit`:** it holds other issues and has no work of its own. List its open sub-issues that nothing blocks (BOARD.md) and ask which one to implement.
-- **A Decision slice** (its `## Layer` section says Decision): the user answers it, not you. Show the question, its options and the recommendation, and say where the issue wants the answer recorded (an ADR, or a comment on the issue). Don't build anything or change the issue's status.
-- **`status:needs-triage`:** it is still in the Backlog. Ask the user whether it is ready to build, or should go through `/ideas-interview` first.
+- **`status:needs-triage`:** it is still in the Backlog. Ask the user whether it is ready to build, or needs planning first. To plan it, they copy it into `records/ideas/<idea-name>/IDEAS_DRAFT.md` and run `/ideas-interview` on that file.
 
 Extract:
 

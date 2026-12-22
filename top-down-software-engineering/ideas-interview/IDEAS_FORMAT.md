@@ -1,6 +1,8 @@
 # IDEAS.md Format
 
-One `IDEAS.md` covers **one feature that becomes one PRD**. It lives at `docs/ideas/<idea-name>/IDEAS.md`. `/ideas-interview` writes it, `/ideas-to-prd` turns it into a PRD, and `/prd-to-issues` reads its stub seams.
+One `IDEAS.md` covers **one feature that becomes one PRD**. It lives at `records/ideas/<idea-name>/IDEAS.md`, next to the `IDEAS_DRAFT.md` it came from. `/ideas-interview` writes it, `/ideas-to-prd` turns it into a PRD, and `/prd-to-issues` reads its stub seams.
+
+Ideas that are not part of the feature go to `IDEAS_OUT_OF_SCOPE.md` in the same folder. Its format is at the end of this file.
 
 Every section is required. If a section has nothing to say, write `None`. In a `Draft`, a section nobody has discussed yet is only its heading.
 
@@ -11,7 +13,7 @@ Every section is required. If a section has nothing to say, write `None`. In a `
 
 Status: Draft | Ready
 Created: <date>
-Source: <None | path to the draft file | #57>
+Source: records/ideas/<idea-name>/IDEAS_DRAFT.md
 PRD: <None | #42>
 
 ## Problem
@@ -57,15 +59,7 @@ Layers: <e.g. UI, API, DB>
 
 ## Out of scope
 
-- <what this feature will not do, and won't become a later idea>
-
-## Later ideas
-
-Related ideas that get their own interview later. `/ideas-to-prd` creates a backlog issue for each one and fills in the Issue column.
-
-| Idea | What it is | Why later | Issue |
-|---|---|---|---|
-| Billing | Owners pay per member | Needs members first | |
+See [IDEAS_OUT_OF_SCOPE.md](IDEAS_OUT_OF_SCOPE.md). <Or `None` when nothing is out of scope.>
 
 ## Open questions
 
@@ -83,10 +77,25 @@ Related ideas that get their own interview later. `/ideas-to-prd` creates a back
 
 ## Rules
 
-- **`(unconfirmed)` marks a statement taken from a draft or issue that the user hasn't confirmed yet.** Put it at the end of the line. Remove it when the user confirms or changes the statement. A statement without the mark counts as confirmed. Later ideas don't get the mark.
+- **`(unconfirmed)` marks a statement taken from the draft that the user hasn't confirmed yet.** Put it at the end of the line. Remove it when the user confirms or changes the statement. A statement without the mark counts as confirmed. Ideas in `IDEAS_OUT_OF_SCOPE.md` don't get the mark.
 - **`Status: Ready` means** there are no `(unconfirmed)` marks, Open questions is `None`, and every section is filled in. Anything else is a `Draft`.
-- **`Source:`** is the draft file's path, the issue number, or `None` when the idea came from the conversation. The issue named here becomes the PRD.
-- **Issue column of Later ideas:** empty until handled, then `#<n>`, or `None: <reason>` when the user doesn't want an issue (e.g. `None: too vague to track`). An idea that already has an issue gets its number straight away.
-- **Out of scope or Later idea?** If someone should come back to it, it's a later idea. If the answer is "we won't do that", it's out of scope.
+- **`Source:`** is the draft file's path.
+- **Out of scope** means anything that is not part of this feature: other features from the draft, ideas worth doing later, and things the feature will never do. They all go to `IDEAS_OUT_OF_SCOPE.md`.
 - **The Interview log is only added to.** If a decision changes, add a new entry that names the one it replaces, and update the section it affects.
 - **Use the glossary's terms** from `CONTEXT.md`. No file paths in the decisions; they go out of date quickly.
+
+## IDEAS_OUT_OF_SCOPE.md
+
+Created only when something is out of scope. `/ideas-interview` adds to it during the interview, and `/ideas-to-prd` copies each idea's title into the PRD's "Out of Scope" section.
+
+```md
+# Out of scope: <Feature title>
+
+Ideas that are not part of [IDEAS.md](IDEAS.md). To work on one, copy it into its own `records/ideas/<new-idea-name>/IDEAS_DRAFT.md` and run `/ideas-interview` on that file.
+
+## <Idea title>
+
+<What the idea is, in the draft's or the user's words.>
+
+Why out of scope: <e.g. "needs members first", "we won't do this">
+```

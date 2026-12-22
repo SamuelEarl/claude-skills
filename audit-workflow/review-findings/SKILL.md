@@ -13,14 +13,14 @@ Never change project code, never create GitHub issues, and never commit.
 
 ## 1. Pick the area
 
-- Read the plan given as the argument (a folder means its `AUDIT_PLAN.md`) and its `FINDINGS.md`. If no path was given, list `docs/audits/*/AUDIT_PLAN.md` and ask which one.
+- Read the plan given as the argument (a folder means its `AUDIT_PLAN.md`) and its `FINDINGS.md`. If no path was given, list `records/audits/*/AUDIT_PLAN.md` and ask which one.
 - Only review areas that are ticked in the plan. An unticked area hasn't been fact-checked yet.
 - Use the area the user named. Otherwise use the first ticked area that still has `Pending` findings.
 - If no ticked area has pending findings: tell the user which areas are still unaudited (run `/perform-audit` next), or, if every area is ticked and reviewed, that the review is done. Either way they can run `/findings-to-issues` now for the reviewed areas.
 
 ## 2. Load the context
 
-Read the area's findings file (the name in the plan). If the plan compares against a project, its clone is in the plan's scratch folder; if it's gone, clone it again at the SHA in `FINDINGS.md`'s `Versions checked`. Read the plan's verdicts, severity, buckets, fixed constraints and decisions the user owns, plus `CONTEXT.md` and `docs/adr/`. Tell the user the area and how many findings are pending. The first time a bucket comes up, explain it in one line: severity says how bad, the bucket says when (e.g. Must-have for launch, Later), the verdict says what to do.
+Read the area's findings file (the name in the plan). If the plan compares against a project, its clone is in the plan's scratch folder; if it's gone, clone it again at the SHA in `FINDINGS.md`'s `Versions checked`. Read the plan's verdicts, severity, buckets, fixed constraints and decisions the user owns, plus `CONTEXT.md` and `records/adr/`. Tell the user the area and how many findings are pending. The first time a bucket comes up, explain it in one line: severity says how bad, the bucket says when (e.g. Must-have for launch, Later), the verdict says what to do.
 
 ## 3. Batch the no-action findings
 
@@ -68,7 +68,7 @@ For a `Needs ADR`, record the decision now and add the ADR link when step 6 writ
 
 Once the user approves the text:
 
-- Write it to `docs/adr/` with the next number, in the file-name style and layout ADR_FORMAT.md gives (the repo's existing style wins).
+- Write it to `records/adr/` with the next number, in the file-name style and layout ADR_FORMAT.md gives (the repo's existing style wins).
 - Set the status to `accepted`, because the user made the decision in this review, and add the `Source:` line.
 - If it overturns an existing ADR, set that ADR's status to `superseded by ADR-NNNN` and link both ways.
 - Add `ADR: [NNNN](<relative path>)` to the finding's decision notes.

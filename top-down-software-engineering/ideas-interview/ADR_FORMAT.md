@@ -1,8 +1,8 @@
 # ADR Format
 
-ADRs live in `docs/adr/` and use sequential numbering. If the repo already has ADRs, copy their file-name style exactly (e.g. `0002-order-status.md`). Otherwise use `0001_SLUG.md`, `0002_SLUG.md`, etc.
+ADRs live in `records/adr/` and use sequential numbering. If the repo already has ADRs, copy their file-name style exactly (e.g. `0002-order-status.md`). Otherwise use `0001_SLUG.md`, `0002_SLUG.md`, etc.
 
-Create the `docs/adr/` directory lazily — only when the first ADR is needed.
+Create the `records/adr/` directory lazily — only when the first ADR is needed.
 
 ## Template
 
@@ -21,7 +21,7 @@ status: accepted
 
 # {Short title of the decision}
 
-Source: <audit-name> finding <ID> | docs/ideas/<idea-name>/IDEAS.md
+Source: <audit-name> finding <ID> | records/ideas/<idea-name>/IDEAS.md
 
 {Context, decision and why.}
 ```
@@ -38,7 +38,7 @@ Only include these when they add genuine value. Most ADRs won't need them.
 
 ## Numbering
 
-Scan `docs/adr/` for the highest existing number and increment by one.
+Scan `records/adr/` for the highest existing number and increment by one.
 
 ## When to offer an ADR
 

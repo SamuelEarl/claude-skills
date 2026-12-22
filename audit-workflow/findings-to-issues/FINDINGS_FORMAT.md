@@ -1,6 +1,6 @@
 # Findings Format
 
-An audit's findings live in `docs/audits/<audit-name>/`:
+An audit's findings live in `records/audits/<audit-name>/`:
 
 - `FINDINGS.md`: the summary, one row per finding
 - One findings file per area, named in the plan's `## Areas` list (e.g. `findings/ORDERS_AND_INVENTORY.md`). The plan's name always wins. Use `findings/<AREA>.md` only if the plan names no file.
