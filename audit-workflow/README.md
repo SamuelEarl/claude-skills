@@ -49,11 +49,11 @@ Then it publishes:
 
 - One **tracking issue** in GitHub that links the plan and findings. The tracking issue will be created with the title `Audit: <title>`, label `category:audit`, and it will be placed in the `In progress` column on the kanban board. Every other issue that is created will be a **sub-issue** of the tracking issue.
 - **Work issues** are labeled `category:bug` if any finding in the group has the verdict `Fix`, otherwise `category:feature`. Defects and `Must-have for launch` go to the `Ready` column; `Later` goes to the `Backlog` column. Work that waits for an unaudited area keeps today's behavior, with no stopgap design. Blockers are set as GitHub issue dependencies.
-- **Needs PRD issues**: These are findings that are new features and that are big enough to be split up into their own set of issues using the Top-down Software Engineering workflow. These are labeled as `category:enhancement` and `status:needs-triage` and placed in the `Backlog` column. To plan one, copy it into `records/ideas/<idea-name>/IDEAS_DRAFT.md` and run `/ideas-interview` on that file. Close the issue once its PRD is published.
+- **Needs PRD files**: These are findings that are new features and that are big enough to be split up into their own set of issues using the Top-down Software Engineering workflow. They get no issue. Instead, each one gets a file in `records/audits/<audit-name>/findings-that-need-prds/`, named after the finding (e.g. `ORD-013_CSV_EXPORT.md`), and the tracking issue lists them under "Need a PRD". To plan one, copy it into `records/ideas/<idea-name>/IDEAS_DRAFT.md` and run `/ideas-interview` on that file. Keep the audit folder until every file has become a PRD or been dropped.
 
-This skill also records each issue number in `FINDINGS.md`, and `None: <reason>` for accepted findings that need no issue (e.g. Skip), so re-running this skill only picks up newly accepted findings, plus follow-up issues for partial findings whose waiting area is now reviewed. Commit and push `records/audits/`, new ADRs and `CONTEXT.md` afterwards so the links in the issues work.
+This skill also records each issue number in `FINDINGS.md`, and `None: <reason>` for accepted findings that need no issue (e.g. Skip, or a Needs PRD file), so re-running this skill only picks up newly accepted findings, plus follow-up issues for partial findings whose waiting area is now reviewed. Commit and push `records/audits/`, new ADRs and `CONTEXT.md` afterwards so the links in the issues work.
 
-Files: [`BOARD.md`](findings-to-issues/BOARD.md) (gh commands), [`ISSUE_TEMPLATES.md`](findings-to-issues/ISSUE_TEMPLATES.md).
+Files: [`BOARD.md`](findings-to-issues/BOARD.md) (gh commands), [`WORK_ISSUE_TEMPLATE.md`](findings-to-issues/WORK_ISSUE_TEMPLATE.md), [`FINDING_THAT_NEEDS_PRD_TEMPLATE.md`](findings-to-issues/FINDING_THAT_NEEDS_PRD_TEMPLATE.md).
 
 ## Files in the audited repo
 
@@ -61,8 +61,11 @@ Files: [`BOARD.md`](findings-to-issues/BOARD.md) (gh commands), [`ISSUE_TEMPLATE
 records/audits/<audit-name>/
 ├── AUDIT_PLAN.md        plan + Areas checklist (progress)
 ├── FINDINGS.md          one row per finding: verdict, decision, issue
-└── findings/
-    ├── SECURITY.md      full findings for one area (the source of truth), named in the plan
+├── findings/
+│   ├── SECURITY.md      full findings for one area (the source of truth), named in the plan
+│   └── ...
+└── findings-that-need-prds/
+    ├── ORD-013_CSV_EXPORT.md   one file per Needs PRD finding, ready to copy into an IDEAS_DRAFT.md
     └── ...
 records/adr/                ADRs written by /review-findings
 CONTEXT.md               glossary, updated by /audit-interview and /review-findings

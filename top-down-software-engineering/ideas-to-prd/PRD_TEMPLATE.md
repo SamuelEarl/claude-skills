@@ -38,12 +38,12 @@ Built top-down, UI first, in the order UI → API → DB. Layers: <the layers th
 
 | The UI needs | Stub (what is faked) | Made real by |
 |---|---|---|
-| Member list | Three dummy members, one per role | API slice: list members |
+| Member list | Three dummy members, one per role | API issue: list members |
 
 ## Testing Decisions
 
 - <Test seams, and which modules are tested>
-- <How each layer is tested: UI slices against the stub, API and DB slices where they replace it>
+- <How each layer is tested: UI issues against the stub, API and DB issues where they replace it>
 - <Similar tests already in the codebase>
 
 ## Out of Scope

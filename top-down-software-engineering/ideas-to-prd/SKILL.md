@@ -17,6 +17,7 @@ Board commands are in [BOARD.md](BOARD.md), and the PRD file's layout is in [PRD
 
 - **Input.** Read the `IDEAS.md` given as the argument (a folder means its `IDEAS.md`). If none was given, list the `records/ideas/*/IDEAS.md` files with `Status: Ready` and ask which one.
 - **It must be `Ready`.** If it is a `Draft`, or still has `(unconfirmed)` marks or open questions, stop and tell the user to run `/ideas-interview` on the `IDEAS_DRAFT.md` next to it.
+- **The draft must not have changed since.** Run `git hash-object` on the `IDEAS_DRAFT.md` next to `IDEAS.md` and compare it with the `Draft read:` line. If they differ, or `Draft read:` is missing, warn the user that `IDEAS.md` may not include the draft's latest changes, recommend running `/ideas-interview` on the draft first, and ask whether to carry on. If the PRD is published and closed, has sub-issues or is `status:in-progress`, recommend `/update-prd #<n>` instead.
 - **Setup files.** `records/agents/ISSUE_TRACKER.md` and `records/agents/KANBAN_BOARD.md` must exist. If not, stop and tell the user to run `/setup-ai-skills`.
 - **GitHub.** Get the repo and the board configuration (BOARD.md).
 - **Labels.** These must exist (BOARD.md, "Check labels"): `category:prd`, `status:ready-to-create-issues`.
@@ -55,7 +56,7 @@ Then carry on from the first row that fits:
 | PRD file says `#<n> (update pending)` | Carry on with the update below |
 | PRD published, no sub-issues | If `IDEAS.md` or `IDEAS_OUT_OF_SCOPE.md` has changed since, offer to update the PRD. Otherwise step 6 |
 
-**"Something different" and "changed"** mean a decision in `IDEAS.md` that the PRD contradicts or leaves out. Ignore the `PRD:` line and differences in wording.
+**"Something different" and "changed"** mean a decision in `IDEAS.md` that the PRD contradicts or leaves out, or an idea added to or removed from `IDEAS_OUT_OF_SCOPE.md`. Ignore the `PRD:` and `Draft read:` lines and differences in wording.
 
 **To update a published PRD:**
 

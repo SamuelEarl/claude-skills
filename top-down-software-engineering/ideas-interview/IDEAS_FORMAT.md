@@ -14,6 +14,7 @@ Every section is required. If a section has nothing to say, write `None`. In a `
 Status: Draft | Ready
 Created: <date>
 Source: records/ideas/<idea-name>/IDEAS_DRAFT.md
+Draft read: <git hash of the draft as last read>
 PRD: <None | #42>
 
 ## Problem
@@ -45,7 +46,7 @@ Layers: <e.g. UI, API, DB>
 
 | The UI needs | Stub (what is faked) | Made real by |
 |---|---|---|
-| Member list | Three dummy members, one per role | API slice: list members |
+| Member list | Three dummy members, one per role | API issue: list members |
 
 ## Implementation decisions
 
@@ -80,7 +81,8 @@ See [IDEAS_OUT_OF_SCOPE.md](IDEAS_OUT_OF_SCOPE.md). <Or `None` when nothing is o
 - **`(unconfirmed)` marks a statement taken from the draft that the user hasn't confirmed yet.** Put it at the end of the line. Remove it when the user confirms or changes the statement. A statement without the mark counts as confirmed. Ideas in `IDEAS_OUT_OF_SCOPE.md` don't get the mark.
 - **`Status: Ready` means** there are no `(unconfirmed)` marks, Open questions is `None`, and every section is filled in. Anything else is a `Draft`.
 - **`Source:`** is the draft file's path.
-- **Out of scope** means anything that is not part of this feature: other features from the draft, ideas worth doing later, and things the feature will never do. They all go to `IDEAS_OUT_OF_SCOPE.md`.
+- **`Draft read:`** is the git hash of the draft as `/ideas-interview` last read it, from `git hash-object -w`. The next run compares the draft against it to find what changed.
+- **Out of scope** means anything that is not part of this feature: other features from the draft, ideas worth doing later, and things the feature will never do. They all go to `IDEAS_OUT_OF_SCOPE.md`, each marked `Kind: Later` or `Kind: Won't do`.
 - **The Interview log is only added to.** If a decision changes, add a new entry that names the one it replaces, and update the section it affects.
 - **Use the glossary's terms** from `CONTEXT.md`. No file paths in the decisions; they go out of date quickly.
 
@@ -91,11 +93,12 @@ Created only when something is out of scope. `/ideas-interview` adds to it durin
 ```md
 # Out of scope: <Feature title>
 
-Ideas that are not part of [IDEAS.md](IDEAS.md). To work on one, copy it into its own `records/ideas/<new-idea-name>/IDEAS_DRAFT.md` and run `/ideas-interview` on that file.
+Ideas that are not part of [IDEAS.md](IDEAS.md). To work on a `Later` idea, copy it into its own `records/ideas/<new-idea-name>/IDEAS_DRAFT.md` and run `/ideas-interview` on that file. `Won't do` ideas are never built.
 
 ## <Idea title>
 
 <What the idea is, in the draft's or the user's words.>
 
-Why out of scope: <e.g. "needs members first", "we won't do this">
+Kind: <Later | Won't do>
+Why out of scope: <e.g. "needs members first", "we will never charge per seat">
 ```

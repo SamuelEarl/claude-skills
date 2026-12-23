@@ -11,13 +11,7 @@ Perform quality assurance on implemented code and create a detailed Human QA Pla
 
 ## Input
 
-The user must provide a GitHub issue number or link as an argument. If neither is provided, ask the user for it with these instructions:
-
-**How to find the issue link:**
-1. Open the issue in GitHub
-2. Click the "Issue body actions" button at the top of the issue (i.e. the three dots at the top of the issue)
-3. Select "Copy link"
-4. Paste that link here
+The argument is a GitHub issue number (e.g. `#47`) or its link. If there is none, ask for it.
 
 The issue must have an "Agent QA" section that lists the files changed during implementation.
 
@@ -39,9 +33,9 @@ Get the repo and the board configuration (BOARD.md).
 2. **Check its state and label.** If it is closed, stop and tell the user. If its label isn't `status:in-review`, tell the user what it is and ask whether to carry on.
 3. **Find the "Agent QA" section** and extract the list of files that were changed. If the section is missing, tell the user that this issue was not prepared for QA (it needs to go through `/implement` first), and stop.
 4. **Compare that list with the code**: `git status`, and the diff or commits for this issue. Review files that belong to this issue even if the list leaves them out, and tell the user about any difference.
-5. **Read the context:** the parent issue (for a slice, its PRD), `records/agents/DOMAIN.md` if it exists, and the `CONTEXT.md` and ADRs it points to.
+5. **Read the context:** the parent issue (for a layer issue, its PRD), `records/agents/DOMAIN.md` if it exists, and the `CONTEXT.md` and ADRs it points to.
 
-If the issue already has a "Human QA Plan" or "Agent Code Review Findings" section, this is a re-run. Read them; step 11 replaces them. If there is a plan, ask whether the Human QA is done. If it is, take the result to step 12 ("When the user comes back") instead of reviewing again.
+If the issue already has a "Human QA Plan" or "Agent Code Review Findings" section, this is a re-run. Read them; step 9 replaces them. If there is a plan, ask whether the Human QA is done. If it is, take the result to step 10 ("When the user comes back") instead of reviewing again.
 
 #### 3. Perform agent code review (initial round)
 
@@ -49,7 +43,7 @@ First check whether the issue has a `## Layer` section.
 
 **With a layer:** A **UI-layer** issue is built and QA'd **against a stub returning dummy data** — do not flag "talks to a stub instead of the real API/DB" or "no persistence" as a defect; that is by design and is delivered by the later API/DB passes. Review the UI's behavior down to its stub seam. For an API/DB issue, verify it correctly replaces the stub the layer above it stood on.
 
-A **Prefactoring** slice replaces no stub: check that it changed only what it says and that existing behavior still works.
+A **Prefactoring** issue replaces no stub: check that it changed only what it says and that existing behavior still works.
 
 **Without a layer** (e.g. an audit work issue, which has `## What to change`): review the whole change through every layer it touches. Nothing should be stubbed, so a leftover stub is a defect. For an audit issue, also check that the change settles the findings it links to and follows the linked ADRs. Work that `## Notes` says is waiting for another area is not a defect.
 
@@ -142,9 +136,9 @@ Agent QA round complete. What would you like to do?
 | Fix all | There are unfixed findings | Step 6 |
 | Fix Critical and High | There are unfixed findings both at and below High | Step 6 |
 | Fix specific findings | There is more than one unfixed finding | Step 6 |
-| Re-run agent QA | Always | Step 8 |
-| Create the Human QA Plan | Always | Step 9 |
-| Close the issue | No Critical or High findings remain | Step 13. If findings are unfixed, record them first (steps 10 and 11, without a plan) |
+| Re-run agent QA | Always | Ask whether to review every file in "Agent QA" or only the ones the user names. Then steps 3 and 4 on those files, and back to step 5 |
+| Create the Human QA Plan | Always | Step 7 |
+| Close the issue | No Critical or High findings remain | Step 11. If findings are unfixed, record them first (steps 8 and 9, without a plan) |
 
 Recommend fixing while any Critical or High finding remains. Recommend the Human QA Plan only when none do.
 
@@ -152,7 +146,7 @@ Wait for the user's choice.
 
 #### 6. Fix agent-identified issues (if selected)
 
-The user already chose what to fix in step 5 or step 12, so don't ask again.
+The user already chose what to fix in step 5 or step 10, so don't ask again.
 
 1. If a fix needs a fact or a decision only the user has, ask for it first. Don't guess.
 
@@ -166,55 +160,17 @@ The user already chose what to fix in step 5 or step 12, so don't ask again.
 
 6. Report new findings, and the ones still unfixed
 
-7. **Check context window** (see step 7)
-
-8. Return to step 5 (ask what to do next)
-
-#### 7. Context window monitoring
-
-Skip this step if you can't see how full the context window is. Don't guess.
-
-After each QA round (review or fix), check the approximate token count:
-
-- If context window is approaching **~120k tokens**, ask:
-  ```
-  Context window is at ~120k tokens. Would you like to run the `/compact` command to condense the conversation?
-  
-  Options:
-  - Run /compact now [recommended to prevent context overflow]
-  - Continue without compacting [if close to finishing]
-  ```
-
-- If user selects "Run /compact now":
-  - Instruct user to type `/compact` in the chat
-  - Wait for user to run the command
-  - Continue after compact completes
-
-#### 8. Re-run agent QA (if selected)
-
-If user selected "Re-run agent QA" in step 5:
-
-1. Ask which files to review:
-   - **All files** — Review all files in the "Agent QA" section
-   - **Specific files** — User specifies which files
-
-2. Run agent code review on selected files, and run the tests again
-
-3. Report findings
-
-4. Check context window (step 7)
-
-5. Return to step 5 (ask what to do next)
+7. Return to step 5 (ask what to do next)
 
 ### Phase 3: Human QA Plan Creation
 
-#### 9. Create Human QA Plan (only when user selects "Create the Human QA Plan")
+#### 7. Create Human QA Plan (only when user selects "Create the Human QA Plan")
 
 Generate a detailed, step-by-step Human QA Plan that a human can follow to thoroughly test the implemented changes.
 
 For a **UI-layer** issue, the plan tests the UI against the **stub / dummy data** (that is what exists) and must explicitly state what is **deferred to the API and DB passes** (e.g. "real persistence, real invitations, and the enforced limit are verified in issues #X/#Y"), so the human does not test — or fail — behavior that is intentionally still stubbed.
 
-If an earlier slice's Human QA Plan deferred a test to this issue, include that test. The earlier slices are the PRD's other sub-issues.
+If an earlier issue's Human QA Plan deferred a test to this issue, include that test. The earlier issues are the PRD's other sub-issues.
 
 **If there is no UI or no server to use**, give commands the human can copy, with the output to expect. Run each one yourself first. If a command would be long, write a small script outside the repo and put its contents in the plan.
 
@@ -289,7 +245,7 @@ Each test should be:
 
 Leave out an optional heading that has nothing under it.
 
-#### 10. Add findings section to GitHub issue (if applicable)
+#### 8. Add findings section to GitHub issue (if applicable)
 
 If any issues found during Agent QA weren't fixed, whatever their severity, record all of them in an "Agent Code Review Findings" section. Leave out severities with no findings:
 
@@ -317,15 +273,15 @@ If any issues found during Agent QA weren't fixed, whatever their severity, reco
   - Suggested fix: [Fix recommendation]
 ```
 
-#### 11. Update GitHub issue with Human QA Plan
+#### 9. Update GitHub issue with Human QA Plan
 
-Add the sections to the issue's body with `gh issue edit`: the Human QA Plan first, then the findings (step 10).
+Add the sections to the issue's body with `gh issue edit`: the Human QA Plan first, then the findings (step 8).
 
 Start from the current body and keep everything else in it. If a section already exists, replace it; don't add a second one. If every finding is now fixed, remove the old findings section.
 
 ### Phase 4: Post-QA Actions
 
-#### 12. Ask what to do after Human QA Plan creation
+#### 10. Ask what to do after Human QA Plan creation
 
 Present final options:
 
@@ -337,14 +293,14 @@ Human QA Plan has been added to the issue. What would you like to do?
 3. Close the issue as complete (if Human QA is done or not needed)
 ```
 
-Recommend option 1. Wait for the user's choice. Option 2 goes to step 14, and option 3 to step 13.
+Recommend option 1. Wait for the user's choice. Option 2 goes to step 12, and option 3 to step 11.
 
 **If the user does the Human QA now:** show the link to the issue and wait. The issue stays in `status:in-review`; change nothing. When the user comes back, in this session or by running `/qa` again:
 
-- **Everything passed:** go to step 13.
-- **Something failed:** ask whether to fix it now (step 6, then update the plan if the behavior changed) or create a follow-up issue (step 14). Recommend fixing it now if it breaks an acceptance criterion. After a fix, ask the user to repeat the tests it affects.
+- **Everything passed:** go to step 11.
+- **Something failed:** ask whether to fix it now (step 6, then update the plan if the behavior changed) or create a follow-up issue (step 12). Recommend fixing it now if it breaks an acceptance criterion. After a fix, ask the user to repeat the tests it affects.
 
-#### 13. Close issue workflow (if selected)
+#### 11. Close issue workflow (if selected)
 
 If user selects "Close the issue as complete":
 
@@ -382,16 +338,16 @@ If user selects "Close the issue as complete":
    gh issue view <parent-number> --json number,title,state,labels,subIssues,subIssuesSummary
    ```
    - **`category:audit`:** never close it. It stays open for the whole audit. Say how many of its sub-issues are closed.
-   - **`category:prd`, with open sub-issues:** say how many are closed, and suggest the next `status:ready-for-agent` one whose blockers are all closed: `/implement #<n>`. If there isn't one, name the `status:ready-for-human` slice the user needs to deal with.
-   - **`category:prd`, open, and every sub-issue is closed:** this was the last slice.
-     1. Check the PRD's user stories end to end, against the real code rather than the slices' descriptions. Look for leftover stubs and in-memory stores, and run the full test suite.
+   - **`category:prd`, with open sub-issues:** say how many are closed, and suggest the next `status:ready-for-agent` one whose blockers are all closed: `/implement #<n>`. If there isn't one, name the `status:ready-for-human` issue the user needs to deal with.
+   - **`category:prd`, open, and every sub-issue is closed:** this was the last sub-issue.
+     1. Check the PRD's user stories end to end, against the real code rather than the issues' descriptions. Look for leftover stubs and in-memory stores, and run the full test suite.
      2. Tell the user the result: which stories work, and which don't or couldn't be checked.
-     3. If they all work, ask whether to mark the PRD complete too. If some don't, recommend follow-up issues first (step 14), as sub-issues of the PRD.
+     3. If they all work, ask whether to mark the PRD complete too. If some don't, recommend follow-up issues first (step 12), as sub-issues of the PRD.
      4. A "yes" is enough; don't ask for a second confirmation. Change the PRD's status to `status:complete` (BOARD.md) and close it. If the user still has work to add, leave it open.
-   - **No parent, but the body's `## Parent` section names an issue:** an older slice that was never linked. Don't close that parent, because GitHub can't tell whether its other slices are done. Tell the user, and suggest running `/prd-to-issues #<parent>`, which offers to link older slices.
+   - **No parent, but the body's `## Parent` section names an issue:** an older issue that was never linked. Don't close that parent, because GitHub can't tell whether its other issues are done. Tell the user, and suggest running `/prd-to-issues #<parent>`, which offers to link older issues.
    - **Anything else:** leave it alone.
 
-#### 14. Create follow-up issues (if selected)
+#### 12. Create follow-up issues (if selected)
 
 If user selects "Create follow-up issues":
 
@@ -408,7 +364,7 @@ If user selects "Create follow-up issues":
    - Move it to Backlog with `BACKLOG_OPTION_ID` (BOARD.md, "Move an issue to a column")
    - If it must be fixed before the parent PRD can count as finished, ask the user whether to make it a sub-issue of that PRD (`--parent <PRD>`). Otherwise leave it without a parent
 
-3. After creating follow-up issues, return to step 12 (ask what to do next). If the issue is already closed, finish here.
+3. After creating follow-up issues, return to step 10 (ask what to do next). If the issue is already closed, finish here.
 
 ## QA Principles
 

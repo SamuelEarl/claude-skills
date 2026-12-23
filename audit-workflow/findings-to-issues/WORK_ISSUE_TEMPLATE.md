@@ -1,8 +1,6 @@
-# Issue Templates
+# Work Issue Template
 
-Use the glossary's terms. Link findings as `https://github.com/<owner>/<repo>/blob/<default-branch>/<findings file>#<id>`.
-
-## Work issue
+The body of each work issue. Use the glossary's terms. Link findings as `https://github.com/<owner>/<repo>/blob/<default-branch>/<findings file>#<id>`.
 
 ```md
 ## Parent
@@ -32,24 +30,6 @@ Use the glossary's terms. Link findings as `https://github.com/<owner>/<repo>/bl
 ## Blocked by
 
 - #<issue>, or "None - can start immediately"
-```
-
-## Needs PRD issue
-
-```md
-## Parent
-
-#<tracking issue>
-
-## Problem
-
-<What's missing, in the glossary's terms. Bucket: <bucket>. Scope decided in review: <scope>.>
-
-## Findings
-
-- [ORD-013: <title>](<link>#ord-013)
-
-To plan it, copy this issue, with its link, into `records/ideas/<idea-name>/IDEAS_DRAFT.md`, and run `/ideas-interview` on that file. Close this issue once the PRD is published, with a comment that links to it.
 ```
 
 Leave out `## Notes` when it would be empty.

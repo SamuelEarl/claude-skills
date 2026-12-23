@@ -70,7 +70,7 @@ Area: `SEC` · Audit date: <date> · Fact-checked: <date>, <n> claims checked, <
 
 ### Decision notes
 
-<Left empty by /perform-audit. Written by /review-findings. /findings-to-issues adds one "Issue:" line that repeats the Issue column, and updates it when a follow-up issue is added.>
+<Left empty by /perform-audit. Written by /review-findings. /findings-to-issues adds one "Issue:" line as the last line, repeating the Issue column, and updates it when a follow-up issue is added.>
 ```
 
 Every finding has all four parts: the bullet list, Evidence, Recommendation and Decision notes (empty until reviewed).
@@ -99,5 +99,6 @@ They answer different questions. Every finding has one verdict, and either a sev
   - `#42` when an issue covers the finding, or `#42, #57` when several do.
   - `#42 (partial: <what waits, for which area>)` when part of the work waits for an area not audited yet. A later run of `/findings-to-issues` adds the follow-up issue once that area is reviewed: `#42, #57`. If no area covers the waiting work, say so: `(partial: <what waits>, no audit area covers this)`.
   - `None: <reason>` for an accepted finding that gets no issue: `None: Skip`, `None: Already covered`, `None: decision only, no code change`, `None: glossary updated in review; code changes in #101`.
+  - `None: needs PRD, see /records/audits/<audit-name>/findings-that-need-prds/ORD-013_CSV_EXPORT.md` for a `Needs PRD` finding. The path starts at the repo root, so it is right in both `FINDINGS.md` and the findings file. `/findings-to-issues` writes that file in `findings-that-need-prds/`, next to `FINDINGS.md`, instead of an issue.
   - Empty for `Rejected` findings.
 - **Each finding has an anchor** (`<a id="sec-001"></a>`), so summary links keep working when titles change.

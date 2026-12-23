@@ -11,12 +11,13 @@ These skills are borrowed from other people and tweaked to fit my workflows. I h
 - [What this workflow does](#what-this-workflow-does)
 - [One-time setup](#one-time-setup)
 - [The workflow, step by step](#the-workflow-step-by-step)
-  - [Step 1: `/ideas-interview`](#step-1-ideas-interview)
-  - [Step 2: `/ideas-to-prd`](#step-2-ideas-to-prd)
-  - [Step 3: `/prd-to-issues`](#step-3-prd-to-issues)
-  - [Step 4: `/implement`](#step-4-implement)
-  - [Step 5: `/qa`](#step-5-qa)
-- [Starting from an issue that already exists](#starting-from-an-issue-that-already-exists)
+  - [Stage 1: Flesh out your ideas](#stage-1-flesh-out-your-ideas)
+  - [Stage 2: Create a PRD](#stage-2-create-a-product-requirements-document-prd)
+  - [Stage 3: Create issues on your kanban board](#stage-3-create-issues-on-your-kanban-board)
+  - [Stage 4: Implement code](#stage-4-implement-code)
+  - [Stage 5: Run your code through quality assurance](#stage-5-run-your-code-through-quality-assurance)
+  - [Stage 6: Remove old files](#stage-6-remove-old-files)
+- [An example starting from an audit](#an-example-starting-from-an-audit)
 - [Stopping, resuming and re-running](#stopping-resuming-and-re-running)
 - [Common problems](#common-problems)
 - [Reference](#reference)
@@ -25,26 +26,29 @@ These skills are borrowed from other people and tweaked to fit my workflows. I h
 
 It takes one feature from a rough idea to finished, tested code. You make the decisions. The agent asks the questions, writes the documents, creates the GitHub issues and builds the code.
 
-| Step | Command | What you do | What you get |
+| Stage | Command | What you do | What you get |
 |---|---|---|---|
 | 1 | `/ideas-interview` | Answer questions about your idea | `IDEAS.md`, with every decision |
 | 2 | `/ideas-to-prd` | Review the PRD | A PRD issue on GitHub |
-| 3 | `/prd-to-issues` | Approve the list of slices | One issue per slice*, under the PRD |
+| 3 | `/prd-to-issues` | Approve the list of issues | Issues for each layer, under the PRD* |
 | 4 | `/implement` | Run it once per issue | Code and tests for that issue |
 | 5 | `/qa` | Test the issue's code and close the issue | A closed issue, and a closed PRD after the last one |
 
-- *A slice is one issue. `/prd-to-issues` splits the PRD into small pieces called slices and creates one GitHub issue for each.
-- Run steps 1 to 3 once per feature. Then repeat steps 4 and 5 for each issue that step 3 created.
+- *`/prd-to-issues` splits the PRD into small pieces and creates one GitHub issue for each.
+- Run Stages 1 to 3 once per feature. Then repeat Stages 4 and 5 for each issue that Stage 3 created.
 - To change a decision after the PRD is published, run `/update-prd`. It updates the PRD and its issues.
 
 ### Words used here
 
 - **PRD** (product requirements document): describes one feature, why it is needed and what was decided about it.
-- **Slice:** a small piece of the feature with its own issue, ideally small enough to build in one session.
-- **Layer:** the part of the app a slice builds. The order is **UI → API → DB** (screens, then the server, then the database).
+- **Issue:** a small piece of the feature, ideally small enough to build in one session.
+- **Layer:** the part of the app an issue builds. The order is **UI → API → DB** (screens, then the server, then the database).
 - **Stub:** a stand-in that returns made-up data, so a screen works before its server exists.
-- **AFK slice:** the agent can build it without you ("away from keyboard").
-- **HITL slice:** it needs you, for example for a design review ("human in the loop").
+- **Stub seam:** the point where the UI meets its stub. Each UI issue names what it fakes and which later issue replaces it.
+- **In-memory store:** where an API issue keeps its data until the DB issue is built. The data may be lost whenever the server restarts.
+- **Prefactoring issue:** changes existing code to make later issues easier, or so that you can run the UI. It is built first and has no stub.
+- **AFK issue:** the agent can build it without you ("away from keyboard").
+- **HITL issue:** it needs you, for example for a design review ("human in the loop"). Run `/implement` on it as usual and stay at the keyboard. The issue says what it needs from you.
 
 ### Why top-down
 
@@ -108,7 +112,7 @@ Your project needs a GitHub remote. Open Claude Code in the project and run:
 /setup-ai-skills
 ```
 
-It asks about your issue tracker, labels, documents and project board. Choose **GitHub** as the issue tracker, because steps 2 to 5 of this workflow need it. The skill then creates:
+It asks about your issue tracker, labels, documents and project board. Choose **GitHub** as the issue tracker, because Stages 2 to 5 of this workflow need it. The skill then creates:
 
 - `records/agents/KANBAN_BOARD.md`: your labels and columns
 - `records/agents/ISSUE_TRACKER.md`: the board settings the skills read
@@ -127,37 +131,27 @@ Commit and push `records/agents/` and the change to `CLAUDE.md` or `AGENTS.md`.
 
 ### 6. Optional: show progress on the board
 
-In the board's table view, click **+** in the rightmost column header. Under "Hidden fields", click **Parent issue**, then do the same for **Sub-issue progress**. You can now see how many slices of each PRD are done.
-
----
-
-I need to:
-
-1. Read through these steps and make sure that they are well-documented and make sense.
-2. Ask the agent to check these steps for accuracy and report any discrepancies between the skills and the documentation.
-3. Ask the agent if there are any improvements that should be made to these skills (e.g. are there steps that could be automated).
-4. Ask the agent if they are missing any important information (e.g. how the /ideas-interview skill behaves when running it again on the same draft, how the IDEAS_OUT_OF_SCOPE work).
-5. Test the updated skills with dry-runs.
+In the board's table view, click **+** in the rightmost column header. Under "Hidden fields", click **Parent issue**, then do the same for **Sub-issue progress**. You can now see how many issues of each PRD are done.
 
 ---
 
 # The workflow, step by step
 
-Start a fresh session for each step, and for each slice. Everything the next step needs is recorded in the files and issues, so nothing is lost, and the agent works better with an uncluttered context. Run `/implement` and `/qa` for the same slice in separate sessions too.
+Start a fresh session for each Stage, and for each issue. Everything the next Stage needs is recorded in the files and issues, so nothing is lost, and the agent works better with an uncluttered context. Run `/implement` and `/qa` for the same issue in separate sessions too.
 
-None of the workflow skills commit your code. Each step below says when to do it yourself.
+None of the workflow skills commit your code. Each Stage below says when to do it yourself.
 
-## Step 1: Flesh out your ideas
+## Stage 1: Flesh out your ideas
 
 You have an idea for an app, feature or refactor and now you need to flesh it out in detail with your AI assistant. The result will be an `IDEAS.md` file that will be used to create a Product Requirements Document (PRD).
 
 ### Create an `IDEAS_DRAFT.md` file
 
-Record your ideas in a `/records/ideas/<idea-name>/IDEAS_DRAFT.md` file. The AI agent will reference this file during the interview process.
+Record your ideas in a `records/ideas/<idea-name>/IDEAS_DRAFT.md` file. The AI agent will reference this file during the interview process.
 
-You will store the documentation for your ideas in the `/records/ideas/<idea-name>` folder. You will be able to handoff the applicable documentation files to the next skill in your development workflow.
+You will store the documentation for your ideas in the `records/ideas/<idea-name>` folder. You will be able to handoff the applicable documentation files to the next skill in your development workflow.
 
-NOTE: You will delete the `<feature-name>` folder once the feature is done so you don’t have feature rot (this is where the AI agent will read through old documentation that can be outdated and could confuse the AI and cause hallucinations).
+_NOTE: You will delete the `<idea-name>` folder once the feature is done so you don’t have feature rot (this is where the AI agent will read through old documentation that can be outdated and could confuse the AI and cause hallucinations)._
 
 
 ### Create a new branch
@@ -174,7 +168,7 @@ Clear the context window with the `/clear` command before starting this stage.
 
 ### Select the higher (thinking) model
 
-Select Opus - the second to last version: 
+Select the higher (thinking) model: 
 
 `/model claude-opus-5-5`
 
@@ -185,23 +179,59 @@ Refer to the section “How to use the models that are one version behind the la
 The `/ideas-interview` skill forces you to think through the details of your ideas. Run the following command:
 
 ```
-/ideas-interview path/to/IDEAS_DRAFT.md
+/ideas-interview records/ideas/<idea-name>/IDEAS_DRAFT.md
 ```
 
-1. If your idea holds several features, then you will pick one. The others, and anything else that is out of scope, will be saved in an `IDEAS_OUT_OF_SCOPE.md` file next to `IDEAS.md`. To work on one of them later, copy it into its own `IDEAS_DRAFT.md` and start again from step 1.
+1. If your idea holds several features, then you will pick one. The others are saved in `IDEAS_OUT_OF_SCOPE.md` (see "How `IDEAS_OUT_OF_SCOPE.md` works" below).
 2. It reads your code and documents, so it doesn't ask what it can find out.
 3. It creates `records/ideas/<idea-name>/IDEAS.md`.
-4. It asks one question at a time, each with a recommended answer. If you gave it a draft, it checks **every** statement with you.
+4. It asks one question at a time, each with a recommended answer, and it checks **every** statement in the draft with you.
 5. It saves each answer to the `IDEAS.md` file before asking the next question.
 
 It may also add terms to your glossary (`CONTEXT.md`), and offer to record a big decision as an ADR (architecture decision record) in `records/adr/`.
 
-NOTE: If your session drops during the interview process, then you can run `/ideas-interview path/to/IDEAS_DRAFT.md` again it will pick up where it left off based on the answers that are recorded in the `IDEAS.md` file.
+The draft must be at exactly `records/ideas/<idea-name>/IDEAS_DRAFT.md`, with the name in kebab-case (such as `team-members`). Otherwise the skill stops and asks you to move it.
+
+The questions come in this order:
+
+1. Problem and users
+2. Solution
+3. Screens and flows, before any backend
+4. The stub seams: what dummy data each screen uses until the API is built
+5. Implementation
+6. Testing
+7. Out of scope
+
+#### How `IDEAS_OUT_OF_SCOPE.md` works
+
+- **What goes in it:**
+  - the other features in your draft
+  - anything the draft says this feature won't do
+  - ideas outside the feature that come up during the interview. These are added right away, and it tells you.
+- **How it decides:** if B needs A, and A solves your draft's problem without B, then B is out of scope. If A doesn't solve the problem without B, they belong in one feature.
+- Near the end of the interview, it asks you to confirm that each idea stays out, and whether anything else should be out.
+- When it finishes, it lists the titles in two groups, Later and Won't do. The PRD's "Out of Scope" section lists them too, so the agents don't build them.
+- Nothing is created from it automatically. To build a Later idea, copy that idea into a new `records/ideas/<new-idea-name>/IDEAS_DRAFT.md` and start at Stage 1. Won't-do entries are never built.
+
+#### Running it again on the same draft
+
+- You can stop at any time and run the same command again. It carries on from `IDEAS.md`.
+- **To add ideas, edit `IDEAS_DRAFT.md` and run it again.** It never edits your draft. New statements about this feature are added to `IDEAS.md` marked `(unconfirmed)`, and it asks you about each one. New ideas outside the feature go to `IDEAS_OUT_OF_SCOPE.md`.
+- It also rechecks the finished sections for gaps, such as a missing screen, state or step.
+- **If `IDEAS.md` is `Ready`**, it first checks whether the draft changed since. If it did, it shows the changed lines and recommends reopening. Then it asks whether to reopen it. Yes sets it back to `Draft`. No gives you the next command, with a warning if the PRD won't include the draft's changes.
+- **If the PRD already has issues, or is in progress or closed**, it stops and tells you to run `/update-prd #<PRD>` instead.
 
 
 ### Check the `IDEAS.md` file
 
 The `IDEAS.md` file should say `Status: Ready`, "Open questions" says `None`, and nothing is marked `(unconfirmed)`.
+
+What the marks mean:
+
+- `Status: Draft` while the interview is going on, and `Ready` when nothing is left open. `/ideas-to-prd` accepts only a `Ready` file.
+- `(unconfirmed)` marks a statement copied from your draft that you haven't confirmed yet.
+- An empty heading means the section hasn't been discussed yet. `None` means you confirmed there is nothing to say.
+- The Interview log records each decision and the options you turned down.
 
 ### Commit your code
 
@@ -219,7 +249,7 @@ This interview stage can take a long time to work through. When you feel good ab
 
 #### If you are running up against the context window token limit
 
-As of this writing (Dec 2026), the context window token limit is around 120k to 140k.
+As of this writing (Dec 2026), the smart zone for the context window token limit is around 120k to 140k.
 
 1. Press the Escape button to pause the AI agent.
 2. Invoke the `/compact-summarization-instructions` skill.
@@ -258,11 +288,11 @@ The agent will probably tell you what the jargon means and then simplify the lan
 If the agent asks a question that requires more information before you can make a decision, then go ahead and ask the agent to perform some research and come back with the necessary information.
 
 
-## Step 2: Create a Product Requirements Document (PRD)
+## Stage 2: Create a Product Requirements Document (PRD)
 
-In Step 1 you had a conversation with the `/ideas-interview` skill that clarified what you actually want to build. Now it's time to turn that conversation into a proper PRD. A PRD transforms a rough idea into a structured, actionable blueprint. 
+In Stage 1 you had a conversation with the `/ideas-interview` skill that clarified what you actually want to build. Now it's time to turn that conversation into a proper PRD. A PRD transforms a rough idea into a structured, actionable blueprint. 
 
-The `/ideas-to-prd` skill is designed to guide you through this process systematically. It asks detailed questions, explores your codebase, and ultimately produces a GitHub issue with your PRD that becomes your north star for implementation.
+The `/ideas-to-prd` skill is designed to guide you through this process systematically. It checks for undecided points, explores your code, and writes the PRD. Your PRD becomes your north star for implementation.
 
 The `/ideas-to-prd` skill will create a markdown file (the PRD) to describe the expected outcomes, including user stories and implementation notes. Its "Out of Scope" section lists the ideas from your `IDEAS_OUT_OF_SCOPE.md` file, so the AI agents know not to build them.
 
@@ -299,7 +329,7 @@ Check that the PRD has been created as an issue. After you say "yes" to publishi
 
 ### Commit your code
 
-From now on the GitHub issue is the current version of the PRD, and the file is a record.
+From now on the GitHub issue is the current version of the PRD, and the file is a record. The GitHub links in the PRD will point to the default branch, so they will work once the PRD is merged into the default branch.
 
 ### Tips
 
@@ -317,15 +347,11 @@ If your labels are not showing up on your GitHub Projects kanban board, they mig
 Now your labels will appear on your issues.
 
 
-## Step 3: Create issues on your kanban board
+## Stage 3: Create issues on your kanban board
 
-Turn the PRD into individual issues with blocking/dependent relationships. The user stories that are outlined in the PRD will be organized into GitHub issues. That means that some user stories could be combined and others could be split up to create issues that are a layered slice of associated UI, API, and/or DB stories.
+The user stories in the PRD are turned into GitHub issues. Some stories are combined and others are split. Each issue builds one layer of a feature: the UI first, against a stub that returns dummy data, then the API that replaces the stub, then the database. Each layer's issue is blocked by the one before it, so you can test each layer in the app before the next one is built.
 
-This skill will break the PRD down into independently-workable GitHub issues. Each issue should be a UI-first layered slice: small enough to implement without getting blocked, but complete enough to be demo-able on its own. When necessary, each slice will include a UI layer, an API layer, and a DB layer in the slice. The UI will be built first against stubs returning dummy data, then build the API, then the DB.
-
-The UI-first approach is a top-down approach to development and works well for visual learners where you can test each layer in the slice (UI → API → DB) from the user’s perspective before implementing and testing the next layer in the slice.
-
-The /prd-to-issues skill will guide you through this process. It helps you identify the right granularity for your slices, spot dependency relationships, and distinguish between human-in-the-loop (HITL) and away-from-keyboard (AFK) work.
+The /prd-to-issues skill will guide you through this process. It helps you identify the right size for your issues, spot dependency relationships, and distinguish between human-in-the-loop (HITL) and away-from-keyboard (AFK) work.
 
 ### Clear the context window
 
@@ -348,11 +374,11 @@ Invoke the `/prd-to-issues` skill and pass it the link to the PRD in GitHub or t
 
 
 1. This skill reads the PRD and your code, and asks about anything still undecided.
-2. It shows a numbered list of slices. Each has a layer, whether it is AFK or HITL, what it stubs and what blocks it.
-3. You ask for changes until the list is right. Check that no slice is too big, and that each one waits only for slices it really needs.
+2. It shows a numbered list of issues. Each has a layer, whether it is AFK or HITL, what it stubs and what blocks it.
+3. You ask for changes until the list is right. Check that no issue is too big, and that each one waits only for issues it really needs.
 4. It creates the issues as sub-issues of the PRD in the **Ready** column, and moves the PRD to **In progress**.
 
-### Review the proposed layered slices
+### Review the proposed issues
 
 This skill will present a numbered list of potential issues. For each one, it shows:
 
@@ -361,25 +387,31 @@ This skill will present a numbered list of potential issues. For each one, it sh
 * What it depends on (if anything)
 * Which user stories it addresses
 
-The PRD issue lists the slices under "Sub-issues". Blocked slices will have a "Blocked" icon on the board. Read through the slices carefully. Do they feel like the right size? Can you imagine implementing each one independently?
+Pay special attention to the first issues. The UI issues set the patterns the later layers follow.
 
-Pay special attention to the first slice. This might be a complete vertical slice through the entire feature, something that touches every layer (UI, API, database, tests) but implements just one narrow path. All subsequent slices might be based on the patterns that are established this slice.
-
-Don't worry about getting it "perfect" on the first try. Iteration is part of the process. Feel free to ask the agent to split slices that feel too thick or merge ones that feel too thin. Reorder dependencies if needed. Once you're happy with the breakdown, approve it and move forward.
+Don't worry about getting it "perfect" on the first try. Iteration is part of the process. Feel free to ask the agent to split issues that feel too thick or merge ones that feel too thin. Reorder dependencies if needed. Once you're happy with the breakdown, approve it and move forward.
 
 The skill will then create all the issues in GitHub and label them. Each issue will have:
 
 * A link back to the parent PRD
-* A description of the layered slice
+* The layer (UI, API, DB)
+* What to build
 * Acceptance criteria (checkboxes)
-* Blocked-by relationships (referencing other issue files)
+* GitHub "blocked-by" links to other issues
 * User stories addressed
 
 ### Verify the issues were created
 
-Check your Kanban board and/or the Issues tab in your GitHub repo. You should see numbered issues in dependency order. Open a few and scan the content. Does each one feel like something you could grab and implement without being stuck?
+Check your Kanban board and/or the Issues tab in your GitHub repo. The PRD issue lists its issues under "Sub-issues". Blocked issues will have a "Blocked" icon on the board. You should also see numbered issues on the board in dependency order. Open a few issues and scan the content. 
+
+* Does each one feel like something you could grab and implement without being stuck?
+* Do they feel like the right size? 
+* Can you imagine implementing each one independently?
+
 
 ### Invoke the `/update-prd` skill
+
+_NOTE: You can run this at any point after Stage 2._
 
 If you want to change a decision that was made in a PRD or update an issue that is tied to a PRD, then invoke the following command:
 
@@ -408,9 +440,9 @@ This skill will:
 This skill never touches code. `IDEAS.md` stays unchanged as the record of the original interview, and the PRD issue stays the current version.
 
 
-## Step 4: `/implement`
+## Stage 4: Implement code
 
-Now that you have issues on your kanban board, it is time to start implement them.
+Now that you have issues on your kanban board, it is time to start implementing them.
 
 ### Create a new branch
 
@@ -452,7 +484,7 @@ The `/implement` skill references the `/tdd` and `/code-review` skills. The `/td
 
 LLMs often hallucinate and go off the rails when they are given too much to do without any oversight. The `/implement` skill handles only one issue at a time.
 
-The `/implement` skill explains test-driven development (TDD) and teaches the AI how to perform TDD. The tests are critical to the AI agent writing good code because they offer feedback to the AI. If your AI is writing bad code, then one of the best ways to improve that is to improve the quality of the tests. That probably means that you need to give the AI agent better explanations for your test requirements.
+The `/tdd` skill explains test-driven development (TDD) and teaches the AI how to perform TDD. The tests are critical to the AI agent writing good code because they offer feedback to the AI. If your AI is writing bad code, then one of the best ways to improve that is to improve the quality of the tests. That probably means that you need to give the AI agent better explanations for your test requirements.
 
 ### Approve permission requests as they come up
 
@@ -464,23 +496,23 @@ Look at the actual implementation. Does it make sense? Is it testable? Did it fo
 
 ### Check your issues in GitHub
 
-At the end of the implementation stage you will be asked to verify the acceptance criteria. After you have verified all the acceptance criteria, the AI agent will prepare the issue for QA. At this point you should check your issue in GitHub and verify that the issue has been updated.
+Check that the issue now has an Agent QA section and is in the "In review" column on your kanban board.
 
 ### Refine the agent, if necessary
 
 If the agent struggled, then identify where the agent struggled. Did it:
 
-* Misunderstood the requirements?
-* Wrote poor tests?
-* Skipped feedback loops (i.e. skipped tests)?
+* Write poor tests?
+* Skip feedback loops (i.e. skipped tests)?
+* Misunderstand the requirements? If so, then improve the issue or the PRD (`/update-prd`).
 
-If necessary, update the `/implement` skill to help the agent do better next time. Take a moment to look at the skill files to understand the workflow:
+If the tests were the problem, then update the `/tdd` skill (`tdd/SKILL.md`, `tdd/TESTS.md`, `tdd/MOCKING.md`) to help the agent do better next time. Take a moment to look at the skill files to understand the workflow:
 
 * `SKILL.md` defines the test-driven development process
 * Supporting files like `TESTS.md` and `MOCKING.md` provide guidance on writing good tests
 
 
-## Step 5: Run your code through quality assurance
+## Stage 5: Run your code through quality assurance
 
 This is an overview of the steps this skill will go through:
 
@@ -504,7 +536,19 @@ Invoke the `/qa` skill and pass it the URL of the GitHub issue that you are work
 /qa https://<github-issue-link>
 ```
 
+Or
+
+```
+/qa #47
+```
+
 When the AI agent discovers bugs, you will be given some options for how you want to handle those bugs (e.g. Do you want to fix them now? Do you want to create issues in GitHub and address them later?).
+
+#### Follow-up issues
+
+- A follow-up issue goes to the **Backlog** with `status:needs-triage`. It is labelled `category:bug` for a problem or `category:enhancement` for a new item, and links to the original issue.
+- If the follow-up must be finished before the PRD counts as done, `/qa` asks whether to make it a sub-issue of the PRD.
+- To work on one, run `/implement #<n>`. It asks whether the issue is ready to build or needs planning. To plan a bigger item, copy it into an `IDEAS_DRAFT.md` and start at Stage 1.
 
 ### Perform Human QA
 
@@ -516,39 +560,71 @@ _I am ready for the Human QA, but I want to understand the data flow so I can ru
 
 This should help bring clarity to this QA step.
 
+#### Testing each layer
+
+- A UI issue's Human QA Plan tests the screens with dummy data. It lists the tests that have to wait for the API and DB issues, and those tests go into the later issues' plans. Don't fail a UI issue because its data is fake or doesn't save.
+- After an API issue, data may disappear when the server restarts (the in-memory store) until the DB issue is done.
+- You can close an issue only when no Critical or High findings remain. Findings that weren't fixed are recorded in the issue under "Agent Code Review Findings".
+
 However, if you feel like manual testing is unnecessary at this point, then you can move on by telling the agent to close the issue as complete.
 
-### Verify updates to your GitHub issue
 
-At the end of the QA stage you will be asked what you would like to do next with the GitHub issue and you will be provided with some options along with recommendations. Regardless of what you decide to do at this point you should read through your issue in GitHub and verify that it has been updated and/or closed and move to the **Done** column.
+### Merge branch or raise a PR, then let `/qa` close the issue
 
-### Merge branch or raise a PR and close the GitHub issue
+At the end of the QA stage you will be asked what you would like to do next with the GitHub issue and you will be provided with some options along with recommendations. You can do one of the following:
 
-After you have completed all of the QA steps, you can merge your feature branch into your integration branch (e.g. dev) or raise a PR and close the GitHub issue. 
+**For solo developers:** Merge your feature branch into your integration branch (e.g. dev) then ask the agent to close the GitHub issue and move it to the **Done** column.
 
-Congratulations! Now it’s time to move onto the next issue!
+**For development teams:** Raise a PR. After your PR has been approved and merged into your integration branch, then let the agent close the GitHub issue with this command:
+
+```
+/qa Close issue #47
+```
+
+It asks whether Human QA is done. You can tell it to close the issue as complete. It will confirm your decision to close the issue before closing.
+
+### Closing the last issue of a PRD
+
+When you close the last issue, `/qa`:
+
+1. checks every user story end to end against the real code
+2. looks for leftover stubs and in-memory stores
+3. runs the full test suite
+4. offers to close the PRD
+
+If a story doesn't work, it recommends follow-up issues under the PRD first. Stage 6 waits for this step.
 
 
-## Step 6: Remove old files
+### Congratulations! 
 
-Once you are done implementing all the issues from your PRD(s), then remove any old files from the `/records/ideas` directory. If you leave them in there, then you will run the risk of confusing your AI agents because they can refer to those old files. This would be especially bad if your design decisions had changed over time and you still had old files from a previous design.
+Now it’s time to move onto the next issue!
 
-NOTE: The Architecture Design Records (ADRs) are often system-wide decisions rather than specific to a particular feature request. So the ADRs are stored in the `records/adr/` directory instead of the `records/ideas/<idea-name>/` directory. When necessary, some ADRs might be stored inside the directories for specific features, like `src/billing/`. Since the ADRs and the `CONTEXT.md` file are used for the project’s architectural decisions, they do not get removed once the feature request is complete. Read the `/ideas-interview` skill for more details.
+
+## Stage 6: Remove old files
+
+Once you are done implementing all the issues from your PRD(s), then you can remove any old files from the `records/ideas` directory **only after `/qa` closes the parent PRD**. Keep in mind that you don't have to remove old files until everything is complete. Before deleting the directory, ask the agent if there are any out-of-scope ideas that still need to be implemented. To be certain that you are not deleting anything that you shouldn't, you should copy any out-of-scope ideas that you still want into their own `IDEAS_DRAFT.md` files.
+
+Keep in that that some out-of-scope entries are out-of-scope because they don't belong in your app and they will never be built. So those can be deleted without implementing them.
+
+If you leave old files in your repo, then you can run the risk of confusing your AI agents because they can refer to those old files. This would be especially bad if your design decisions had changed over time and you still had old files from a previous design.
+
+_NOTES:_
+* _The Architecture Design Records (ADRs) are often system-wide decisions rather than specific to a particular ideas or feature request. So the ADRs are stored in the `records/adr/` directory instead of the `records/ideas/<idea-name>/` directory. When necessary, some ADRs might be stored inside the directories for specific features (the filepath follows this pattern: `src/<context>/records/adr/`; e.g. `src/billing/records/adr/`). Since the ADRs and the `CONTEXT.md` file are used for the project’s architectural decisions, they do not get removed once the idea or feature request is complete. Read the `/ideas-interview` skill for more details._
+* _Remember to keep `records/audits/<audit-name>/` until every file in `findings-that-need-prds/` has become a PRD or been dropped._
 
 ---
 
-# An example 
+# An example starting from an audit
 
-This example starts from an issue that already exists.
+This example starts from an audit made with the [audit workflow](../audit-workflow/README.md).
 
-**An issue that needs planning**, such as an audit's "Needs PRD" issue from the [audit workflow](../audit-workflow/README.md):
+**A finding that needs its own PRD** is saved as a file in `records/audits/<audit-name>/findings-that-need-prds/`, such as `ORD-013_CSV_EXPORT.md`:
 
-1. Copy the issue's text, with its link, into `records/ideas/<idea-name>/IDEAS_DRAFT.md`.
-2. Run `/ideas-interview records/ideas/<idea-name>/IDEAS_DRAFT.md`. It also reads the audit findings the issue links to.
+1. Copy the file into `records/ideas/<idea-name>/IDEAS_DRAFT.md`.
+2. Run `/ideas-interview records/ideas/<idea-name>/IDEAS_DRAFT.md`. It also reads the audit findings and ADRs the file links to.
 3. Carry on with `/ideas-to-prd`. It creates a new issue for the PRD.
-4. Close the old issue, with a comment that links to the PRD.
 
-**An audit's work issue** (it has a "What to change" section) needs no PRD. Start at step 4 with `/implement`. These issues aren't split into layers, so nothing is stubbed.
+**An audit's work issue** (it has a "What to change" section) needs no PRD. Start at Stage 4 with `/implement`. These issues aren't split into layers, so nothing is stubbed.
 
 ## Stopping, resuming and re-running
 
@@ -558,9 +634,9 @@ You can stop at any time. To carry on, run the same command again.
 |---|---|
 | `/ideas-interview <IDEAS_DRAFT.md>` | It reads the `IDEAS.md` next to the draft, adds anything new from the draft, looks for gaps, then continues with the first open question. If the file is `Ready`, it asks before reopening it |
 | `/ideas-to-prd <IDEAS.md>` | It keeps your edits to the PRD file, finds what was already published and creates only what is missing |
-| `/prd-to-issues #<PRD>` | It lists the existing slices and creates only the missing ones |
-| `/implement #<slice>` | It starts from the issue and the code as they are now. Tell it what is already done |
-| `/qa #<slice>` | If the issue already has a Human QA Plan, it asks whether you have tested it |
+| `/prd-to-issues #<PRD>` | It lists the existing issues and creates only the missing ones |
+| `/implement #<issue>` | It starts from the issue and the code as they are now. Tell it what is already done |
+| `/qa #<issue>` | If the issue already has a Human QA Plan, it asks whether you have tested it |
 
 **To change a feature after its PRD is published:**
 
@@ -579,10 +655,10 @@ You can stop at any time. To carry on, run the same command again.
 | `gh` doesn't know `--parent` or `--blocked-by` | Upgrade `gh` |
 | Links in an issue give a 404 | Commit and push `records/ideas/`, `records/adr/` and `CONTEXT.md`. The links point to your default branch, so they work once the files are there |
 | `/ideas-to-prd` refuses your file | It is still a `Draft`. Finish it by running `/ideas-interview` on its `IDEAS_DRAFT.md` |
-| `/implement` says the issue is blocked | Finish the slices it names first, or tell it to carry on anyway |
+| `/implement` says the issue is blocked | Finish the issues it names first, or tell it to carry on anyway |
 | `/qa` says the issue wasn't prepared | Run `/implement` on it first |
 | A step stopped halfway | Run the same command again |
-| An older PRD's slices aren't under "Sub-issues" | Run `/prd-to-issues #<PRD>`. It offers to link them |
+| An older PRD's issues aren't under "Sub-issues" | Run `/prd-to-issues #<PRD>`. It offers to link them |
 
 ## Reference
 

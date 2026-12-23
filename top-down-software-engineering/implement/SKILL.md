@@ -11,8 +11,8 @@ Implement a single issue using TDD.
 
 There are two kinds of work issue:
 
-- **Layer slices** have a `## Layer` section (UI, API, or DB) and are built top-down. A **UI-layer** issue is built against a **stub that returns dummy data**: do not reach for the real API or DB; implement and test the UI down to the stub seam named in the issue. An **API** or **DB** issue replaces the stub the layer above it stands on. Honor the issue's `## Layer` and stub seam: build only that layer.
-  - A **Prefactoring** slice also has a `## Layer` section, but has no stub and replaces none. Build only the change it describes. Existing behavior must still work.
+- **Layer issues** have a `## Layer` section (UI, API, or DB) and are built top-down. A **UI-layer** issue is built against a **stub that returns dummy data**: do not reach for the real API or DB; implement and test the UI down to the stub seam named in the issue. An **API** or **DB** issue replaces the stub the layer above it stands on. Honor the issue's `## Layer` and stub seam: build only that layer.
+  - A **Prefactoring** issue also has a `## Layer` section, but has no stub and replaces none. Build only the change it describes. Existing behavior must still work.
 - **Audit work issues** have a `## What to change` section and no `## Layer`. Build the whole change, through every layer it touches, with no stubs. Read the findings and ADRs the issue links to first: they hold the evidence and the decisions. Respect `## Notes`: anything listed there as waiting for another area stays as it is.
 
 An issue with neither section (e.g. a bug report) is built as a whole change too.
@@ -26,13 +26,7 @@ Run typechecking regularly, single test files regularly, and the full test suite
 
 ## Input
 
-The user must provide a GitHub issue number or link as an argument. If neither is provided, ask the user for it with these instructions:
-
-**How to find the issue link:**
-1. Open the issue in GitHub
-2. Click the "Issue body actions" button at the top of the issue (i.e. the three dots at the top of the issue)
-3. Select "Copy link"
-4. Paste that link here
+The argument is a GitHub issue number (e.g. `#47`) or its link. If there is none, ask for it.
 
 Before proceeding, check that `records/agents/ISSUE_TRACKER.md` exists. If it does not, stop and tell the user to run `/setup-ai-skills` first.
 
@@ -52,7 +46,7 @@ Extract:
 
 If any blocker is still open, stop and tell the user which. Continue only if they say to.
 
-If the issue has a parent or links to related context, read those too. For a layer slice, read the parent PRD and the slice it is blocked by.
+If the issue has a parent or links to related context, read those too. For a layer issue, read the parent PRD and the issue it is blocked by.
 
 ## Update issue status
 
